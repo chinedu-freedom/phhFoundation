@@ -96,7 +96,7 @@ export default async function ImpactPage() {
             {STATS.map((stat, idx) => (
               <div
                 key={idx}
-                className="rounded-3xl border border-slate-100/70 bg-white p-8 text-center dark:bg-zinc-900 dark:border-zinc-800/80 transition-all duration-300 shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_40px_rgba(59,130,246,0.04)] hover:-translate-y-1"
+                className="rounded-2xl border border-slate-100/70 bg-white p-8 text-center dark:bg-zinc-900 dark:border-zinc-800/80 transition-all duration-300 shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_20px_40px_rgba(59,130,246,0.04)] hover:-translate-y-1"
               >
                 <span className="block text-4xl font-extrabold text-blue-600 dark:text-blue-400 font-poppins">
                   <CountUp end={stat.end} suffix={stat.suffix} />
@@ -224,16 +224,16 @@ export default async function ImpactPage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
-              href="/donate"
-              className="rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-bold text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all active:scale-[0.98]"
-            >
-              Donate Now
-            </Link>
-            <Link
               href="/get-involved"
               className="rounded-xl border border-zinc-200 bg-white px-7 py-3.5 text-sm font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-all"
             >
               Become a Volunteer
+            </Link>
+            <Link
+              href="/donate"
+              className="rounded-xl bg-blue-600 px-14 py-3.5 text-sm font-bold text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all active:scale-[0.98]"
+            >
+              Donate Now
             </Link>
           </div>
         </div>

@@ -222,13 +222,7 @@ export default function DonateForm({
 
   return (
     <div className="relative">
-      <form onSubmit={handleInitialize} className="space-y-8 rounded-3xl bg-white p-8 shadow-xl shadow-zinc-200/50 border border-zinc-100 dark:bg-zinc-900 dark:shadow-none dark:border-zinc-800">
-        {error && (
-          <div className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-700 dark:bg-red-950/20 dark:text-red-400">
-            {error}
-          </div>
-        )}
-
+      <form onSubmit={handleInitialize} className="space-y-8 rounded-3xl bg-white p-5 sm:p-8 shadow-xl shadow-zinc-200/50 border border-zinc-100 dark:bg-zinc-900 dark:shadow-none dark:border-zinc-800">
         {/* 1. Campaign Target Dropdown */}
         <div>
           <label className="block text-sm font-bold text-zinc-700 dark:text-zinc-300">
@@ -273,11 +267,11 @@ export default function DonateForm({
             ))}
           </div>
 
-          <div className="mt-4 flex items-center gap-4">
+          <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => setAmountType("custom")}
-              className={`rounded-xl border px-4 py-3.5 text-sm font-semibold transition-all cursor-pointer ${
+              className={`w-full sm:w-auto rounded-xl border px-4 py-3.5 text-sm font-semibold transition-all cursor-pointer ${
                 amountType === "custom"
                   ? "bg-blue-600 text-white border-blue-600 shadow-md"
                   : "bg-zinc-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-white dark:bg-zinc-950 dark:text-zinc-300 dark:border-zinc-800"
@@ -286,7 +280,7 @@ export default function DonateForm({
               Custom Amount
             </button>
             {amountType === "custom" && (
-              <div className="relative flex-1 rounded-xl shadow-sm">
+              <div className="relative w-full sm:flex-1 rounded-xl shadow-sm">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400">
                   ₦
                 </div>

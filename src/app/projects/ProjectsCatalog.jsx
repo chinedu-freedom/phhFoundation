@@ -80,7 +80,7 @@ export default function ProjectsCatalog({ initialCampaigns = [] }) {
         </div>
 
         {/* Tab Filters */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-nowrap overflow-x-auto gap-2 pb-1">
           {[
             { id: "all", label: "All Projects", count: counts.all },
             { id: "active", label: "Active", count: counts.active },
@@ -89,7 +89,7 @@ export default function ProjectsCatalog({ initialCampaigns = [] }) {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
+              className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-3xl cursor-pointer px-4 py-2.5 text-xs font-bold transition-all ${
                 activeTab === tab.id
                   ? "bg-blue-600 text-white shadow-lg shadow-blue-500/15"
                   : "bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800 dark:hover:bg-zinc-850"
@@ -120,10 +120,10 @@ export default function ProjectsCatalog({ initialCampaigns = [] }) {
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
             We couldn't find any projects matching your search term or active filter. Try resetting the filters.
           </p>
-          <div className="mt-8 flex justify-center gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
             <button
               onClick={handleReset}
-              className="rounded-xl border border-zinc-200 px-5 py-3 text-xs font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-350 dark:hover:bg-zinc-850 transition-colors"
+              className="rounded-xl border border-zinc-200 px-10 cursor-pointer py-3 text-xs font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-350 dark:hover:bg-zinc-850 transition-colors"
             >
               Reset Filters
             </button>

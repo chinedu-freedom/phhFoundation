@@ -14,14 +14,15 @@ import {
 } from "lucide-react";
 
 export default async function Home() {
-  // Fetch active campaigns, blog posts, upcoming events, and testimonials from the database
+  // Fetch active campaigns, blog posts, upcoming events, testimonials, and partners from the database
   let campaigns = [];
   let blogPosts = [];
   let upcomingEvents = [];
   let testimonials = [];
+  let partners = [];
 
   try {
-    const [fetchedCampaigns, fetchedBlogPosts, fetchedUpcomingEvents, fetchedTestimonials] = await Promise.all([
+    const [fetchedCampaigns, fetchedBlogPosts, fetchedUpcomingEvents, fetchedTestimonials, fetchedPartners] = await Promise.all([
       prisma.campaign.findMany({
         where: { status: "ACTIVE" },
         orderBy: { createdAt: "desc" },
@@ -40,11 +41,15 @@ export default async function Home() {
         where: { status: true },
         take: 6,
       }),
+      prisma.partner.findMany({
+        orderBy: { createdAt: "desc" },
+      }),
     ]);
     campaigns = fetchedCampaigns;
     blogPosts = fetchedBlogPosts;
     upcomingEvents = fetchedUpcomingEvents;
     testimonials = fetchedTestimonials;
+    partners = fetchedPartners;
   } catch (error) {
     console.error("Database fetch failed in home page SSR:", error);
   }
@@ -241,6 +246,11 @@ export default async function Home() {
           </Link>
         </div>
 
+        {campaigns.length === 0 ? (
+          <p className="text-center text-slate-500 dark:text-slate-400">
+            No active campaigns at the moment. Please check back soon or support our General Operations Fund.
+          </p>
+        ) : (
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {campaigns.slice(0, 3).map((c) => {
             const percentage = Math.min(Math.round((c.raisedAmount / c.targetAmount) * 100), 100);
@@ -294,6 +304,7 @@ export default async function Home() {
             );
           })}
         </div>
+        )}
       </section>
 
       {/* 6. Testimonials */}
@@ -346,6 +357,11 @@ export default async function Home() {
             </Link>
           </div>
           
+          {blogPosts.length === 0 ? (
+            <p className="text-center text-slate-500 dark:text-slate-400">
+              No articles published yet. Check back soon for stories, impact updates, and news.
+            </p>
+          ) : (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {blogPosts.map((p) => (
               <div key={p.id} className="flex flex-col rounded-3xl bg-white border border-slate-100 overflow-hidden dark:bg-zinc-900 dark:border-zinc-800 shadow-sm hover:shadow-md transition-all group">
@@ -373,6 +389,7 @@ export default async function Home() {
               </div>
             ))}
           </div>
+          )}
         </div>
       </section>
 
@@ -381,25 +398,29 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8 text-center mb-8">
           <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Our Trusted Partners & Supporters</span>
         </div>
+        {partners.length === 0 ? (
+          <p className="mx-auto max-w-7xl px-6 sm:px-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            We are currently welcoming new sponsors and partners. Reach out to partner with us.
+          </p>
+        ) : (
         <div className="relative w-full flex overflow-x-hidden select-none">
           <div className="flex animate-marquee whitespace-nowrap gap-16 py-4 items-center shrink-0">
             {/* Set 1 */}
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">GLOBAL ACCORD</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">RED CROSS PARTNERS</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">AID ALLIANCE</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">COMMUNITY CARE</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">UN RESCUE MISSION</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">HOPE WORLDWIDE</span>
+            {partners.map((partner) => (
+              <span key={`p1-${partner.id}`} className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600 uppercase">
+                {partner.name}
+              </span>
+            ))}
             
             {/* Set 2 (Identical for seamless looping) */}
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">GLOBAL ACCORD</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">RED CROSS PARTNERS</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">AID ALLIANCE</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">COMMUNITY CARE</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">UN RESCUE MISSION</span>
-            <span className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600">HOPE WORLDWIDE</span>
+            {partners.map((partner) => (
+              <span key={`p2-${partner.id}`} className="text-xl font-extrabold text-slate-400 tracking-wider dark:text-zinc-600 uppercase">
+                {partner.name}
+              </span>
+            ))}
           </div>
         </div>
+        )}
       </section>
 
       {/* 9. Newsletter Signup Section */}

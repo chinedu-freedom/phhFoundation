@@ -33,7 +33,13 @@ export default function MobileMenu() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-20 left-0 right-0 z-40 border-b border-zinc-200 bg-white px-6 py-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-950">
+        <>
+          <div
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 top-20 z-30 bg-black/40"
+            aria-hidden="true"
+          />
+          <div className="absolute top-20 left-0 right-0 z-40 border-b border-zinc-200 bg-white px-6 py-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-950">
           <nav className="flex flex-col gap-4">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
@@ -52,8 +58,16 @@ export default function MobileMenu() {
                 </Link>
               );
             })}
+            <Link
+              href="/donate"
+              onClick={() => setIsOpen(false)}
+              className="mt-2 flex w-full items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all hover:bg-blue-700 active:scale-[0.98]"
+            >
+              Donate Now
+            </Link>
           </nav>
         </div>
+        </>
       )}
     </div>
   );

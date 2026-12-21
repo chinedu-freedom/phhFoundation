@@ -37,6 +37,7 @@ export default function PartnerForm() {
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
+      toast.error(Object.values(newErrors)[0]);
       return;
     }
     setErrors({});
@@ -96,7 +97,7 @@ export default function PartnerForm() {
   }
 
   return (
-    <div className="rounded-3xl border border-slate-100/75 bg-white p-8 dark:bg-zinc-900 dark:border-zinc-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.025)] relative backdrop-blur-md">
+    <div className="rounded-3xl border border-slate-100/75 bg-white p-5 sm:p-8 dark:bg-zinc-900 dark:border-zinc-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.025)] relative backdrop-blur-md">
       <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl pointer-events-none" />
       
       <h3 className="text-xl font-bold text-zinc-900 dark:text-white font-poppins mb-1">
@@ -107,12 +108,6 @@ export default function PartnerForm() {
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        {errors.form && (
-          <div className="rounded-xl bg-red-50 p-4 text-xs font-bold text-red-650 flex items-center gap-2 dark:bg-red-950/20 dark:text-red-400">
-            <AlertTriangle className="h-4 w-4 shrink-0" />
-            <span>{errors.form}</span>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {/* Org Name */}
@@ -134,7 +129,7 @@ export default function PartnerForm() {
                 } bg-zinc-50 py-3 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900`}
               />
             </div>
-            {errors.orgName && <span className="mt-1 block text-xs font-bold text-red-500">{errors.orgName}</span>}
+            {errors.orgName && null}
           </div>
 
           {/* Contact Person */}
@@ -156,7 +151,7 @@ export default function PartnerForm() {
                 } bg-zinc-50 py-3 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900`}
               />
             </div>
-            {errors.contactName && <span className="mt-1 block text-xs font-bold text-red-500">{errors.contactName}</span>}
+            {errors.contactName && null}
           </div>
         </div>
 
@@ -180,7 +175,7 @@ export default function PartnerForm() {
                 } bg-zinc-50 py-3 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900`}
               />
             </div>
-            {errors.email && <span className="mt-1 block text-xs font-bold text-red-500">{errors.email}</span>}
+            {errors.email && null}
           </div>
 
           {/* Phone */}
@@ -202,7 +197,7 @@ export default function PartnerForm() {
                 } bg-zinc-50 py-3 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900`}
               />
             </div>
-            {errors.phone && <span className="mt-1 block text-xs font-bold text-red-500">{errors.phone}</span>}
+            {errors.phone && null}
           </div>
         </div>
 
@@ -242,7 +237,7 @@ export default function PartnerForm() {
               } bg-zinc-50 py-3 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900`}
             />
           </div>
-          {errors.message && <span className="mt-1 block text-xs font-bold text-red-500">{errors.message}</span>}
+          {errors.message && null}
         </div>
 
         <button

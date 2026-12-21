@@ -30,7 +30,7 @@ export default function HeroDonateWidget({ campaigns = [] }) {
   };
 
   return (
-    <div className="w-full max-w-md rounded-3xl bg-white/95 p-6 shadow-2xl shadow-blue-950/20 border border-white/20 dark:bg-zinc-900/95 dark:border-zinc-800 backdrop-blur-md">
+    <div className="w-full max-w-md rounded-2xl bg-white/95 p-6 shadow-2xl shadow-blue-950/20 border border-white/20 dark:bg-zinc-900/95 dark:border-zinc-800 backdrop-blur-md">
       <div className="flex items-center gap-2 mb-4">
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-150 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
           <Heart className="h-4.5 w-4.5 fill-current text-blue-600 dark:text-blue-400" />
@@ -54,7 +54,7 @@ export default function HeroDonateWidget({ campaigns = [] }) {
                   setAmountType("preset");
                   setPresetAmount(amount);
                 }}
-                className={`h-11 flex items-center justify-center rounded-xl text-center text-xs font-bold transition-all border cursor-pointer ${
+                className={`h-11 flex items-center justify-center rounded-lg text-center text-xs font-bold transition-all border cursor-pointer ${
                   amountType === "preset" && presetAmount === amount
                     ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/10"
                     : "bg-zinc-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-white dark:bg-zinc-950 dark:text-zinc-300 dark:border-zinc-800"
@@ -69,7 +69,7 @@ export default function HeroDonateWidget({ campaigns = [] }) {
             <button
               type="button"
               onClick={() => setAmountType("custom")}
-              className={`h-11 px-4 flex items-center justify-center rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              className={`h-11 px-4 flex items-center justify-center rounded-lg border text-xs font-bold transition-all cursor-pointer ${
                 amountType === "custom"
                   ? "bg-blue-600 text-white border-blue-600"
                   : "bg-zinc-50 text-zinc-700 border-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-white dark:bg-zinc-950 dark:text-zinc-300 dark:border-zinc-800"
@@ -89,7 +89,7 @@ export default function HeroDonateWidget({ campaigns = [] }) {
                   value={customAmount}
                   onChange={(e) => setCustomAmount(e.target.value)}
                   placeholder="Amount (Min ₦500)"
-                  className="block w-full h-11 rounded-xl border border-zinc-200 bg-zinc-50 pl-7 pr-3 text-xs text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
+                  className="block w-full h-11 rounded-lg border border-zinc-200 bg-zinc-50 pl-7 pr-3 text-xs text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
                 />
               </div>
             )}

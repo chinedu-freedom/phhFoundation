@@ -31,9 +31,7 @@ export default function EventsCarousel({ events }) {
 
   if (!events || events.length === 0) {
     return (
-      <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 p-12 text-center shadow-sm">
-        <p className="text-slate-500 dark:text-slate-400">No upcoming events scheduled at the moment.</p>
-      </div>
+      <p className="text-center text-slate-500 dark:text-slate-400">No upcoming events scheduled at the moment.</p>
     );
   }
 
@@ -63,7 +61,7 @@ export default function EventsCarousel({ events }) {
             });
 
             return (
-              <div key={event.id} className="w-full shrink-0 p-6 sm:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div key={event.id} className="w-full shrink-0 p-4 sm:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
                 {/* Details (Left) */}
                 <div className="lg:col-span-6 flex flex-col justify-center space-y-5 sm:space-y-6">
                   <div>

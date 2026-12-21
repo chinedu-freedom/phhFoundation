@@ -76,15 +76,8 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-3xl bg-white p-8 border border-slate-100/70 shadow-[0_15px_50px_rgba(0,0,0,0.025)] dark:bg-zinc-900 dark:border-zinc-800"
+      className="space-y-6 rounded-3xl bg-white p-5 sm:p-8 border border-slate-100/70 shadow-[0_15px_50px_rgba(0,0,0,0.025)] dark:bg-zinc-900 dark:border-zinc-800"
     >
-      {error && (
-        <div className="rounded-xl bg-red-50 p-4 text-xs font-semibold text-red-700 dark:bg-red-950/20 dark:text-red-400 flex items-center gap-2">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
-
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="block text-xs font-bold text-zinc-500 uppercase tracking-wider">

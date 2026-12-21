@@ -66,13 +66,13 @@ export default function BlogList({ posts = [] }) {
                 </p>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-850 flex items-center justify-between">
-                <div className="flex items-center gap-6 text-xxs font-semibold text-zinc-400">
-                  <span className="flex items-center gap-1.5">
-                    <User className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" /> {featuredPost.authorName}
+              <div className="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-850 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-4 text-xxs font-semibold text-zinc-400">
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <User className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" /> {featuredPost.authorName}
                   </span>
-                  <span className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <Calendar className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                     {new Date(featuredPost.createdAt).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
@@ -83,7 +83,7 @@ export default function BlogList({ posts = [] }) {
 
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 shrink-0"
                 >
                   Read Article <ChevronRight className="h-3.5 w-3.5" />
                 </Link>
@@ -93,35 +93,37 @@ export default function BlogList({ posts = [] }) {
         </div>
       )}
 
-      {/* Filter and Search Bar */}
+      {/* Search and Filters Bar */}
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between border-b border-zinc-200 dark:border-zinc-800 pb-8">
-        {/* Category filters */}
-        <div className="flex flex-wrap gap-2 order-2 md:order-1">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
-                selectedCategory === cat
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                  : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
         {/* Search Input */}
-        <div className="relative w-full md:w-80 order-1 md:order-2">
-          <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
+        <div className="relative w-full md:max-w-md">
+          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
+            <Search className="h-4.5 w-4.5" />
+          </div>
           <input
             type="text"
             placeholder="Search news & blog..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="block w-full rounded-xl border border-zinc-200/50 bg-white py-3 pl-10 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:bg-zinc-800"
+            className="w-full rounded-2xl border border-zinc-200 bg-white/80 py-3.5 pl-11 pr-10 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-zinc-850 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500 dark:focus:bg-zinc-800"
           />
+        </div>
+
+        {/* Category filters */}
+        <div className="flex flex-nowrap overflow-x-auto gap-2 pb-1">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-3xl cursor-pointer px-4 py-2.5 text-xs font-bold transition-all ${
+                selectedCategory === cat
+                  ? "bg-blue-600 text-white shadow-lg shadow-blue-500/15"
+                  : "bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800 dark:hover:bg-zinc-850"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -156,21 +158,25 @@ export default function BlogList({ posts = [] }) {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xxs font-semibold text-zinc-400">
-                  <span className="flex items-center gap-1 shrink-0">
-                    <User className="h-3 w-3 text-blue-600 shrink-0" /> {post.authorName}
+              <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-4 text-xxs font-semibold text-zinc-400">
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <User className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" /> {post.authorName}
                   </span>
-                  <span className="flex items-center gap-1 shrink-0">
-                    <Clock className="h-3 w-3 text-blue-600 shrink-0" />
-                    {new Date(post.createdAt).toLocaleDateString()}
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <Calendar className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                    {new Date(post.createdAt).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
                   </span>
                 </div>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 self-end sm:self-auto shrink-0"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 shrink-0"
                 >
-                  Read
+                  Read Article <ChevronRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>

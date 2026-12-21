@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { createVolunteerApplicationAction } from "@/app/actions/volunteer";
 import { 
   Heart, 
@@ -25,6 +25,48 @@ export default function GetInvolvedPage() {
   const [success, setSuccess] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [isPending, setIsPending] = useState(false);
+  const [quoteIndex, setQuoteIndex] = useState(0);
+
+  const VOLUNTEER_QUOTES = [
+    {
+      quote: "Volunteering during the rural medical drive was one of the most rewarding experiences of my life. Seeing children receive free medication and checkups restored my faith in humanity.",
+      name: "Chioma N.",
+      role: "Field Medical Volunteer",
+      image: "/chioma.png",
+    },
+    {
+      quote: "Teaching digital literacy to teenagers in the community hub showed me how much talent is just waiting for an opportunity. Every weekend session feels meaningful.",
+      name: "Tunde A.",
+      role: "Education & Mentorship Volunteer",
+      image: "/chioma.png",
+    },
+    {
+      quote: "Coordinating food and relief supply distribution taught me the power of teamwork. The smiles on families' faces make every hour of effort worth it.",
+      name: "Amina K.",
+      role: "Logistics & Relief Coordinator",
+      image: "/chioma.png",
+    },
+    {
+      quote: "As a nurse, joining the maternal health outreach let me use my skills where they are needed most. The foundation's organization on the ground is incredible.",
+      name: "Grace O.",
+      role: "Community Health Nurse",
+      image: "/chioma.png",
+    },
+    {
+      quote: "Documenting our outreach stories and helping with fundraising campaigns connected me with kind-hearted people across the country. Proud to be part of this mission.",
+      name: "David E.",
+      role: "Media & Outreach Volunteer",
+      image: "/chioma.png",
+    },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setQuoteIndex((prev) => (prev + 1) % VOLUNTEER_QUOTES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [VOLUNTEER_QUOTES.length]);
+
   const [error, setError] = useState(null);
   const [openFaq, setOpenFaq] = useState(null);
   const formRef = useRef(null);
@@ -61,7 +103,12 @@ export default function GetInvolvedPage() {
       }
     }
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    const errorMessages = Object.values(newErrors);
+    if (errorMessages.length > 0) {
+      toast.error(errorMessages[0]);
+      return false;
+    }
+    return true;
   };
 
   const handleNextStep = () => {
@@ -99,7 +146,6 @@ export default function GetInvolvedPage() {
         toast.success("Application received successfully!");
         setSuccess(true);
       } else if (res?.error) {
-        setError(res.error);
         toast.error(res.error);
       }
     } catch (err) {
@@ -379,7 +425,7 @@ export default function GetInvolvedPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
             
             {/* Info Column (Left) */}
-            <div className="lg:col-span-5 space-y-8">
+            <div className="lg:col-span-5 space-y-5">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
                   Ready to Sign Up?
@@ -392,29 +438,50 @@ export default function GetInvolvedPage() {
                 </p>
               </div>
 
-              {/* Testimonial Quote Card */}
-              <div className="rounded-3xl bg-blue-50/70 p-6 border border-blue-100 dark:bg-blue-950/20 dark:border-blue-900/40 relative">
-                <p className="text-xs italic leading-relaxed text-blue-950 dark:text-blue-200">
-                  "Volunteering during the rural medical drive was one of the most rewarding experiences of my life. Seeing children receive free medication and checkups restored my faith in humanity."
+              {/* Testimonial Quote Carousel */}
+              <div className="rounded-2xl bg-blue-50/70 p-6 border border-blue-100 dark:bg-blue-950/20 dark:border-blue-900/40 relative">
+                <p className="text-xs italic leading-relaxed text-blue-950 dark:text-blue-200 min-h-[60px]">
+                  &ldquo;{VOLUNTEER_QUOTES[quoteIndex].quote}&rdquo;
                 </p>
-                <div className="mt-4 flex items-center gap-3">
-                  <div className="relative h-9 w-9 rounded-full overflow-hidden shrink-0 border border-blue-300">
-                    <Image
-                      src="/chioma.png"
-                      alt="Volunteer"
-                      fill
-                      className="object-cover"
-                    />
+                <div className="mt-4 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="relative h-9 w-9 rounded-full overflow-hidden shrink-0 border border-blue-300">
+                      <Image
+                        src={VOLUNTEER_QUOTES[quoteIndex].image}
+                        alt={VOLUNTEER_QUOTES[quoteIndex].name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <span className="block text-xs font-bold text-zinc-900 dark:text-white">
+                        {VOLUNTEER_QUOTES[quoteIndex].name}
+                      </span>
+                      <span className="block text-xxs text-blue-600 dark:text-blue-400 font-semibold">
+                        {VOLUNTEER_QUOTES[quoteIndex].role}
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="block text-xs font-bold text-zinc-900 dark:text-white">Chioma N.</span>
-                    <span className="block text-xxs text-blue-600 dark:text-blue-400 font-semibold">Field Medical Volunteer</span>
+                  <div className="flex items-center gap-1.5">
+                    {VOLUNTEER_QUOTES.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setQuoteIndex(idx)}
+                        aria-label={`Show volunteer quote ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          quoteIndex === idx
+                            ? "w-4 bg-blue-600 dark:bg-blue-400"
+                            : "w-1.5 bg-blue-300/70 hover:bg-blue-400 dark:bg-blue-800"
+                        }`}
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
 
               {/* Direct Support Card */}
-              <div className="p-6 border border-zinc-200 rounded-3xl bg-white dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="p-6 border border-zinc-200 rounded-2xl bg-white dark:bg-zinc-900 dark:border-zinc-800">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Have Questions?</h4>
                 <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
                   If you have inquiries regarding volunteer roles or corporate partnerships, email our team directly at{" "}
@@ -449,14 +516,6 @@ export default function GetInvolvedPage() {
               </div>
 
               <form ref={formRef} onSubmit={handleFormSubmit} className="space-y-6 rounded-3xl bg-white p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 dark:bg-zinc-900 dark:border-zinc-800 dark:shadow-none">
-                {/* Server side error display */}
-                {error && (
-                  <div className="flex items-center gap-2 rounded-2xl bg-red-50 p-4 text-xs font-semibold text-red-700 dark:bg-red-950/20 dark:text-red-400">
-                    <ShieldAlert className="h-5 w-5 shrink-0" />
-                    {error}
-                  </div>
-                )}
-
                 {/* Hidden Inputs for Form Submission */}
                 <input type="hidden" name="name" value={name} />
                 <input type="hidden" name="email" value={email} />
@@ -485,10 +544,10 @@ export default function GetInvolvedPage() {
                           required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="mt-2 block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
+                          className="mt-2 block w-full rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
                           placeholder="John Doe"
                         />
-                        {errors.name && <span className="mt-1.5 block text-xs font-bold text-red-500">{errors.name}</span>}
+                        {errors.name && null}
                       </div>
                       <div>
                         <label htmlFor="email-visible" className="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
@@ -500,10 +559,10 @@ export default function GetInvolvedPage() {
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="mt-2 block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
+                          className="mt-2 block w-full rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
                           placeholder="john@example.com"
                         />
-                        {errors.email && <span className="mt-1.5 block text-xs font-bold text-red-500">{errors.email}</span>}
+                        {errors.email && null}
                       </div>
                     </div>
 
@@ -518,10 +577,10 @@ export default function GetInvolvedPage() {
                           required
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          className="mt-2 block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
+                          className="mt-2 block w-full rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
                           placeholder="+234 800 000 0000"
                         />
-                        {errors.phone && <span className="mt-1.5 block text-xs font-bold text-red-500">{errors.phone}</span>}
+                        {errors.phone && null}
                       </div>
                       <div>
                         <label htmlFor="location-visible" className="block text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
@@ -533,10 +592,10 @@ export default function GetInvolvedPage() {
                           required
                           value={location}
                           onChange={(e) => setLocation(e.target.value)}
-                          className="mt-2 block w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
+                          className="mt-2 block w-full rounded-lg border border-zinc-200 bg-zinc-50/50 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
                           placeholder="Enugu, Enugu State"
                         />
-                        {errors.location && <span className="mt-1.5 block text-xs font-bold text-red-500">{errors.location}</span>}
+                        {errors.location && null}
                       </div>
                     </div>
                   </div>
@@ -589,7 +648,7 @@ export default function GetInvolvedPage() {
                         />
                       </div>
                     )}
-                    {errors.skills && <span className="block text-xs font-bold text-red-500">{errors.skills}</span>}
+                    {errors.skills && null}
                   </div>
                 )}
 
@@ -630,12 +689,12 @@ export default function GetInvolvedPage() {
                 )}
 
                 {/* Stepper Actions Buttons */}
-                <div className="flex justify-between items-center gap-4 pt-4 border-t border-zinc-100 dark:border-zinc-850">
+                <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-center gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-850">
                   {currentStep > 1 ? (
                     <button
                       type="button"
                       onClick={handlePrevStep}
-                      className="flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200 px-5 py-3 text-xs font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-850 transition-colors"
+                      className="w-full sm:w-auto flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-200 px-5 py-3 text-xs font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-850 transition-colors"
                     >
                       <ArrowLeft className="h-4 w-4" /> Back
                     </button>
@@ -648,7 +707,7 @@ export default function GetInvolvedPage() {
                       key="btn-next"
                       type="button"
                       onClick={handleNextStep}
-                      className="flex items-center gap-2 cursor-pointer rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white hover:bg-blue-700 shadow-md shadow-blue-500/10 transition-colors ml-auto"
+                      className="w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white hover:bg-blue-700 shadow-md shadow-blue-500/10 transition-colors sm:ml-auto"
                     >
                       Continue <ArrowRight className="h-4 w-4" />
                     </button>
@@ -657,7 +716,7 @@ export default function GetInvolvedPage() {
                       key="btn-submit"
                       type="submit"
                       disabled={isPending}
-                      className="flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-xs font-bold text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all disabled:opacity-50 ml-auto"
+                      className="w-full sm:w-auto flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-xs font-bold text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all disabled:opacity-50 sm:ml-auto"
                     >
                       {isPending ? (
                         <>
@@ -735,10 +794,10 @@ export default function GetInvolvedPage() {
           <p className="mt-3 text-sm text-blue-100 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed">
             You can still make a massive difference by sponsoring a medical supply kit or student scholarship.
           </p>
-          <div className="mt-6 flex justify-center gap-4">
+          <div className="mt-6 flex flex-col items-center justify-center gap-4">
             <Link
               href="/donate"
-              className="rounded-xl bg-white px-6 py-3 text-xs font-bold text-blue-600 hover:bg-blue-50 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 shadow-md transition-all"
+              className="rounded-xl bg-white px-12 md:px-6 py-3 text-xs font-bold text-blue-600 hover:bg-blue-50 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 shadow-md transition-all"
             >
               Sponsor a Project
             </Link>

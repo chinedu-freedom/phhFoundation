@@ -34,15 +34,15 @@ export default function CookieConsent() {
   return (
     <div className="fixed bottom-6 right-6 z-50 max-w-md w-[calc(100vw-3rem)] rounded-3xl bg-slate-900 text-white border border-zinc-800 p-6 shadow-2xl shadow-black/40 animate-in fade-in slide-in-from-bottom-5 duration-500">
       <div className="flex items-start gap-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400">
+        {/* <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-600/20 text-blue-400">
           <ShieldCheck className="h-5 w-5" />
-        </div>
+        </div> */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-bold tracking-tight font-poppins">Cookie Consent Policy</h4>
             <button
               onClick={() => setShowBanner(false)}
-              className="text-zinc-400 hover:text-white transition-colors"
+              className="text-zinc-400 hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -54,7 +54,7 @@ export default function CookieConsent() {
             </Link>.
           </p>
 
-          <div className="mt-4 pt-2 flex items-center gap-3">
+          <div className="mt-2 pt-2 flex items-center gap-3">
             <button
               onClick={handleAccept}
               className="rounded-lg cursor-pointer bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-colors"
@@ -63,7 +63,7 @@ export default function CookieConsent() {
             </button>
             <button
               onClick={handleReject}
-              className="rounded-lg cursor-pointer bg-zinc-800 px-4 py-2 text-xs font-bold text-zinc-300 hover:bg-zinc-700 transition-colors"
+              className="rounded-lg cursor-pointer bg-white/10 border border-white/15 px-6.5 py-2 text-xs font-bold text-white hover:bg-white/20 transition-colors"
             >
               Reject
             </button>

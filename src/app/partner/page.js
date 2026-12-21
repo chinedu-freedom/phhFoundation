@@ -2,13 +2,14 @@ import PageHeader from "@/components/PageHeader";
 import Image from "next/image";
 import PartnerForm from "./PartnerForm";
 import { Shield, FileSpreadsheet, ArrowRight } from "lucide-react";
+import { prisma } from "@/lib/db";
 
 export const metadata = {
   title: "Partner With Us | HH Foundation",
   description: "Collaborate with Hephzibah Humanitarian Foundation in Onitsha and across Nigeria. We design high-impact CSR partnerships, employee engagement programs, and co-branded advocacy campaigns.",
 };
 
-export default function PartnerPage() {
+export default async function PartnerPage() {
   const pathways = [
     {
       title: "GIVE",
@@ -67,12 +68,14 @@ export default function PartnerPage() {
     { number: "08", title: "Decent Work & Economic Growth", desc: "Providing vocational training, business mentoring, and micro-grants for marginalized women." }
   ];
 
-  const partnerLogos = [
-    { name: "Victor & Associates Ltd", role: "Corporate Collaborator" },
-    { name: "Anngood Ventures", role: "Business Partner" },
-    { name: "Living Christ Mission Inc.", role: "Faith-based Collaborator" },
-    { name: "National Youth Service Corps (NYSC)", role: "Government Partner" }
-  ];
+  let partners = [];
+  try {
+    partners = await prisma.partner.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+  } catch (error) {
+    console.error("Failed to fetch partners on Partner page:", error);
+  }
 
   return (
     <div className="flex flex-col w-full bg-slate-50 dark:bg-zinc-950/20">
@@ -215,7 +218,7 @@ export default function PartnerPage() {
 
       {/* 5. Intakes Form & Info Showcase */}
       <section id="partner-form-section" className="py-20 bg-slate-50 dark:bg-zinc-950/40 border-t border-slate-100/80 dark:border-zinc-800">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             
             {/* Left side: Strategic CTA */}
@@ -233,17 +236,23 @@ export default function PartnerPage() {
                 <span className="block text-xs font-bold text-zinc-450 dark:text-zinc-500 uppercase tracking-widest mb-4">
                   Trusted Collaborators Include:
                 </span>
+                {partners.length === 0 ? (
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    We are currently welcoming new partners and collaborators. Submit a proposal to join us.
+                  </p>
+                ) : (
                 <div className="flex flex-wrap gap-2">
-                  {partnerLogos.map((pl, idx) => (
+                  {partners.map((partner) => (
                     <span 
-                      key={idx}
+                      key={partner.id}
                       className="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-zinc-900 text-xs font-semibold text-zinc-800 dark:text-zinc-300 border border-slate-100/60 dark:border-zinc-800/80 shadow-[0_4px_12px_rgb(0,0,0,0.01)] hover:bg-slate-50/50 transition-colors"
-                      title={pl.role}
+                      title={partner.website || partner.name}
                     >
-                      {pl.name}
+                      {partner.name}
                     </span>
                   ))}
                 </div>
+                )}
               </div>
             </div>
 

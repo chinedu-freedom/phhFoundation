@@ -74,10 +74,10 @@ export default function TestimonialsCarousel({ testimonials, variant = "dark" })
           {testimonials.map((t) => (
             <div
               key={t.id}
-              className="w-full md:w-1/2 lg:w-1/3 shrink-0 px-4 flex"
+              className="w-full md:w-1/2 lg:w-1/3 shrink-0 px-2 sm:px-4 flex"
             >
               <div
-                className={`w-full flex flex-col justify-between rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1 ${
+                className={`w-full flex flex-col justify-between rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 ${
                   isLight
                     ? "bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-xl"
                     : "bg-white/5 backdrop-blur border border-white/10 hover:bg-white/10 hover:border-white/20"

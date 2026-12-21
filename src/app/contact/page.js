@@ -21,12 +21,12 @@ export default function ContactPage() {
 
       {/* 2. Contact Details & Form */}
       <section className="py-20">
-        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Left Side: Contact Information Cards */}
             <div className="lg:col-span-5 space-y-6">
               {/* Main Info */}
-              <div className="rounded-3xl border border-slate-100/70 bg-white p-8 dark:bg-zinc-900 dark:border-zinc-800/80 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
+              <div className="rounded-3xl border border-slate-100/70 bg-white p-5 sm:p-8 dark:bg-zinc-900 dark:border-zinc-800/80 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
                 <h3 className="text-lg font-bold text-zinc-900 dark:text-white font-poppins">Contact Info</h3>
                 <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
                   Feel free to contact us via any of the channels below.

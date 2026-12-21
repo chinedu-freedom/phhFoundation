@@ -53,7 +53,7 @@ export default function FAQList({ categories = [] }) {
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="w-full flex flex-nowrap overflow-x-auto sm:justify-center gap-2 pb-1">
           {["All", ...categories.map((c) => c.category)].map((cat) => (
             <button
               key={cat}
@@ -61,10 +61,10 @@ export default function FAQList({ categories = [] }) {
                 setSelectedCategory(cat);
                 setExpandedIndex(null); // Reset accordion
               }}
-              className={`rounded-xl px-4 py-2.5 text-xs font-bold transition-all cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-3xl px-4 py-2.5 text-xs font-bold transition-all cursor-pointer ${
                 selectedCategory === cat
                   ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                  : "bg-zinc-50 text-zinc-600 hover:bg-zinc-100 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                  : "bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800 dark:hover:bg-zinc-800"
               }`}
             >
               {cat}
@@ -135,13 +135,13 @@ export default function FAQList({ categories = [] }) {
         <div className="mt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
           <a
             href="mailto:info@hephzibahhumanitarianf.org"
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-10 py-3 text-xs font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-colors"
           >
             <Mail className="h-4 w-4" /> Email support
           </a>
           <a
             href="tel:+2348075889097"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-3 text-xs font-bold text-zinc-700 hover:bg-zinc-50 transition-colors dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-5 py-3 text-xs font-bold text-zinc-700 hover:bg-zinc-50 transition-colors dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             <Phone className="h-4 w-4" /> Call: +234 807 588 9097
           </a>
