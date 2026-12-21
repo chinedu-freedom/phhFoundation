@@ -53,7 +53,7 @@ export default function FAQList({ categories = [] }) {
         </div>
 
         {/* Category Tabs */}
-        <div className="w-full flex flex-nowrap overflow-x-auto sm:justify-center gap-2 pb-1">
+        <div className="w-full flex flex-nowrap overflow-x-auto no-scrollbar sm:justify-center gap-2 pb-1">
           {["All", ...categories.map((c) => c.category)].map((cat) => (
             <button
               key={cat}
@@ -95,7 +95,7 @@ export default function FAQList({ categories = [] }) {
                   </span>
                 </div>
                 <div
-                  className={`flex h-8 w-8 items-center justify-center rounded-full bg-zinc-50 text-zinc-400 transition-transform dark:bg-zinc-800 ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-50 text-zinc-400 transition-transform dark:bg-zinc-800 ${
                     isOpen ? "rotate-180 bg-blue-50 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400" : ""
                   }`}
                 >
@@ -135,7 +135,7 @@ export default function FAQList({ categories = [] }) {
         <div className="mt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
           <a
             href="mailto:info@hephzibahhumanitarianf.org"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-10 py-3 text-xs font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-12 py-3 text-xs font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-colors"
           >
             <Mail className="h-4 w-4" /> Email support
           </a>

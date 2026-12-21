@@ -46,7 +46,7 @@ export default function NewsletterForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full sm:w-auto rounded-xl cursor-pointer bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 min-w-[110px] disabled:bg-blue-600/70"
+        className="w-full sm:w-auto rounded-xl cursor-pointer bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 min-w-[110px] disabled:bg-blue-600/70"
       >
         {isPending ? (
           <>

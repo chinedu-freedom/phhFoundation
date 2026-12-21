@@ -80,7 +80,7 @@ export default function ProjectsCatalog({ initialCampaigns = [] }) {
         </div>
 
         {/* Tab Filters */}
-        <div className="flex flex-nowrap overflow-x-auto gap-2 pb-1">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1">
           {[
             { id: "all", label: "All Projects", count: counts.all },
             { id: "active", label: "Active", count: counts.active },

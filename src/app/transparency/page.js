@@ -26,7 +26,7 @@ export default function TransparencyPage() {
             
             {/* Visual Callout block */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="rounded-3xl bg-blue-600 p-8 text-white shadow-xl shadow-blue-500/10 dark:bg-zinc-900 dark:border dark:border-zinc-800 dark:shadow-none relative overflow-hidden group">
+              <div className="rounded-3xl bg-blue-600 p-5 sm:p-8 text-white shadow-xl shadow-blue-500/10 dark:bg-zinc-900 dark:border dark:border-zinc-800 dark:shadow-none relative overflow-hidden group">
                 <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-blue-500/20 group-hover:scale-110 transition-transform duration-500" />
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-200 dark:text-blue-400">The PHH Integrity Model</span>
                 <h3 className="mt-4 text-3xl font-bold font-poppins leading-tight">
@@ -35,12 +35,12 @@ export default function TransparencyPage() {
                 <p className="mt-4 text-sm text-blue-150 dark:text-zinc-400 leading-relaxed">
                   Thanks to private seed sponsors and dedicated corporate founders who cover administrative logistics separately, <strong>90% of all public donations</strong> fund scholarships, pharmaceutical drugs, and student resources directly in the field.
                 </p>
-                <div className="mt-8 flex gap-4">
-                  <div className="rounded-xl bg-white/10 px-4 py-2 border border-white/10 text-center">
+                <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:gap-4">
+                  <div className="rounded-xl bg-white/10 px-3 sm:px-4 py-2 border border-white/10 text-center">
                     <span className="block text-2xl font-bold font-poppins">90%</span>
                     <span className="text-xxs text-blue-200 uppercase tracking-widest font-bold">Programs</span>
                   </div>
-                  <div className="rounded-xl bg-white/10 px-4 py-2 border border-white/10 text-center">
+                  <div className="rounded-xl bg-white/10 px-3 sm:px-4 py-2 border border-white/10 text-center">
                     <span className="block text-2xl font-bold font-poppins font-semibold">10%</span>
                     <span className="text-xxs text-blue-200 uppercase tracking-widest font-bold">Operations</span>
                   </div>

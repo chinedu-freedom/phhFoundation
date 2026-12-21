@@ -40,15 +40,15 @@ export default function GalleryView({ images = [] }) {
   return (
     <div className="space-y-12">
       {/* Category Selection Filter Pills */}
-      <div className="flex flex-wrap justify-center gap-2 border-b border-slate-100/70 dark:border-zinc-800/80 pb-8">
+      <div className="w-full flex flex-nowrap overflow-x-auto no-scrollbar sm:justify-center gap-2 border-b border-slate-100/70 dark:border-zinc-800/80 pb-8">
         {albums.map((alb) => (
           <button
             key={alb}
             onClick={() => setSelectedAlbum(alb)}
-            className={`rounded-xl px-5 py-2.5 text-xs font-bold transition-all ${
+            className={`shrink-0 whitespace-nowrap rounded-3xl px-4 py-2.5 text-xs font-bold transition-all cursor-pointer ${
               selectedAlbum === alb
                 ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                : "bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800 dark:hover:bg-zinc-800"
             }`}
           >
             {alb}

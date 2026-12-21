@@ -121,7 +121,11 @@ export default function EventsList({ initialEvents = [] }) {
                         : "bg-zinc-700/80"
                     }`}
                   >
-                    {event.status}
+                    {event.status === "CANCELLED"
+                      ? "CANCELLED"
+                      : isUpcoming
+                      ? "UPCOMING"
+                      : "PAST"}
                   </span>
                   {event.registrationRequired && isUpcoming && (
                     <span className="rounded-full bg-emerald-600/80 px-2 py-0.5 text-[10px] font-bold text-white uppercase backdrop-blur-md">

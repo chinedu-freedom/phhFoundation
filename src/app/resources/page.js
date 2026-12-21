@@ -81,15 +81,15 @@ export default function ResourcesPage() {
 
           {/* Search and Category filters */}
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between border-b border-zinc-200 dark:border-zinc-800 pb-8">
-            <div className="flex flex-wrap gap-2 order-2 md:order-1">
+            <div className="w-full md:w-auto flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1 order-2 md:order-1">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
+                  className={`shrink-0 whitespace-nowrap rounded-3xl px-4 py-2.5 text-xs font-bold transition-all cursor-pointer ${
                     selectedCategory === cat
                       ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                      : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                      : "bg-white text-zinc-600 border border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-400 dark:border-zinc-800 dark:hover:bg-zinc-800"
                   }`}
                 >
                   {cat}
@@ -142,7 +142,7 @@ export default function ResourcesPage() {
                         </p>
                         
                         {/* File Meta */}
-                        <div className="flex items-center gap-4 pt-1.5 text-xxs text-zinc-400 font-semibold uppercase tracking-wider">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 text-xxs text-zinc-400 font-semibold uppercase tracking-wider">
                           <span>Format: {res.format}</span>
                           <span>•</span>
                           <span>Size: {res.fileSize}</span>

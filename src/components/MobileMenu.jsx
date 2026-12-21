@@ -39,7 +39,7 @@ export default function MobileMenu() {
             className="fixed inset-0 top-20 z-30 bg-black/40"
             aria-hidden="true"
           />
-          <div className="absolute top-20 left-0 right-0 z-40 border-b border-zinc-200 bg-white px-6 py-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="fixed top-20 bottom-0 left-0 right-0 z-40 overflow-y-auto bg-white px-6 py-6 shadow-xl dark:bg-zinc-950 flex flex-col justify-between">
           <nav className="flex flex-col gap-4">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;

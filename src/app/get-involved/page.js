@@ -797,13 +797,13 @@ export default function GetInvolvedPage() {
           <div className="mt-6 flex flex-col items-center justify-center gap-4">
             <Link
               href="/donate"
-              className="rounded-xl bg-white px-12 md:px-6 py-3 text-xs font-bold text-blue-600 hover:bg-blue-50 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 shadow-md transition-all"
+              className="rounded-lg bg-white px-12 py-3 text-xs font-bold text-blue-600 hover:bg-blue-50 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 shadow-md transition-all"
             >
               Sponsor a Project
             </Link>
             <Link
               href="/projects"
-              className="rounded-xl border border-white/30 bg-blue-700/40 px-6 py-3 text-xs font-bold text-white hover:bg-blue-700/60 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:bg-zinc-750 transition-all"
+              className="rounded-lg border border-white/30 bg-blue-700/40 px-6 py-3 text-xs font-bold text-white hover:bg-blue-700/60 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:bg-zinc-750 transition-all"
             >
               Explore Active Campaigns
             </Link>

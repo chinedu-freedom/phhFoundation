@@ -33,7 +33,7 @@ export default function BlogList({ posts = [] }) {
         <div className="relative rounded-3xl overflow-hidden border border-slate-100 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-[0_15px_50px_rgba(0,0,0,0.035)] group">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 lg:p-8">
             {/* Image */}
-            <div className="lg:col-span-7 relative aspect-video lg:aspect-auto h-64 lg:h-96 rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+            <div className="lg:col-span-7 relative w-full h-56 sm:h-72 lg:h-96 rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-950">
               <Image
                 src={featuredPost.image || "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200"}
                 alt={featuredPost.title}
@@ -67,7 +67,7 @@ export default function BlogList({ posts = [] }) {
               </div>
 
               <div className="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-850 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-4 text-xxs font-semibold text-zinc-400">
+                <div className="flex flex-wrap items-center gap-3 text-xxs font-semibold text-zinc-400">
                   <span className="flex items-center gap-1.5 shrink-0">
                     <User className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" /> {featuredPost.authorName}
                   </span>
@@ -110,7 +110,7 @@ export default function BlogList({ posts = [] }) {
         </div>
 
         {/* Category filters */}
-        <div className="flex flex-nowrap overflow-x-auto gap-2 pb-1">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-1">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -159,7 +159,7 @@ export default function BlogList({ posts = [] }) {
               </div>
 
               <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-4 text-xxs font-semibold text-zinc-400">
+                <div className="flex flex-wrap items-center gap-3 text-xxs font-semibold text-zinc-400">
                   <span className="flex items-center gap-1.5 shrink-0">
                     <User className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" /> {post.authorName}
                   </span>
