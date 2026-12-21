@@ -85,7 +85,7 @@ export default async function ImpactPage() {
         subtitle="Our Impact"
         title="Delivering Measurable Change"
         description="We believe in complete transparency and accountability. Explore our verified performance stats, financial allocations, and real beneficiary stories."
-        bgImage="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&auto=format&fit=crop&q=80"
+        bgImage="/pic-one.jpeg"
         alt="Children playing background"
       />
 

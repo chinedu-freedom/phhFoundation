@@ -82,7 +82,7 @@ export default function FAQPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
+    <div className="w-full mx-auto max-w-4xl px-4 sm:px-6 py-16 sm:py-24 overflow-x-hidden">
       <div className="text-center max-w-xl mx-auto mb-16">
         <span className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
           Support Center

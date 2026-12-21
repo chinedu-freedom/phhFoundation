@@ -61,10 +61,10 @@ export default async function Home() {
         {/* Background Image - Clean and Clear */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&auto=format&fit=crop&q=80"
+            src="/pic-three.jpeg"
             alt="Children smiling"
             fill
-            className="object-cover"
+            className="object-cover object-[center_25%]"
             priority
           />
           {/* Light, natural dark overlay to keep text contrast without washing out the photo */}
@@ -96,9 +96,9 @@ export default async function Home() {
           </div>
           
           {/* Quick Donation Selector column */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end pb-8 lg:pb-0">
+          {/* <div className="lg:col-span-5 flex justify-center lg:justify-end pb-8 lg:pb-0">
             <HeroDonateWidget campaigns={campaigns} />
-          </div>
+          </div> */}
         </div>
       </section>
 
@@ -165,7 +165,7 @@ export default async function Home() {
               src="/group2.jpeg"
               alt="Community group gathering"
               fill
-              className="object-cover"
+              className="object-cover object-[center_80%]"
             />
           </div>
         </div>

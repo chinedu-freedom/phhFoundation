@@ -34,9 +34,9 @@ export default function FAQList({ categories = [] }) {
   });
 
   return (
-    <div className="space-y-10">
+    <div className="w-full space-y-10">
       {/* Search and Category Filter Bar */}
-      <div className="flex flex-col items-center justify-center gap-6 border-b border-zinc-100 pb-8 dark:border-zinc-800">
+      <div className="w-full min-w-0 flex flex-col items-center justify-center gap-6 border-b border-zinc-100 pb-8 dark:border-zinc-800">
         {/* Live Search */}
         <div className="relative w-full max-w-md">
           <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
@@ -53,7 +53,7 @@ export default function FAQList({ categories = [] }) {
         </div>
 
         {/* Category Tabs */}
-        <div className="w-full flex flex-nowrap overflow-x-auto no-scrollbar sm:justify-center gap-2 pb-1">
+        <div className="w-full min-w-0 max-w-full flex flex-nowrap overflow-x-auto no-scrollbar sm:justify-center gap-2 pb-1">
           {["All", ...categories.map((c) => c.category)].map((cat) => (
             <button
               key={cat}

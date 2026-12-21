@@ -10,6 +10,11 @@
   scrollbar-width: none !important;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 :root {
   --background: #F8FAFC;
   --foreground: #0F172A;

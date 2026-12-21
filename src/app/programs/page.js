@@ -72,8 +72,8 @@ export default function ProgramsPage() {
       <PageHeader
         subtitle="What We Do"
         title="Humanitarian Programs"
-        description="A comprehensive overview of our core intervention sectors designed to build resilience and long-term self-sustenance."
-        bgImage="/group.jpeg"
+        description="A comprehensive overview of our core intervention sectors—spanning education, healthcare, emergency relief, and vocational empowerment—designed to build lasting resilience and long-term self-sustenance."
+        bgImage="/pic-four.jpeg"
         alt="Medical outreach clinic background"
       />
 

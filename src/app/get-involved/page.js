@@ -794,7 +794,7 @@ export default function GetInvolvedPage() {
           <p className="mt-3 text-sm text-blue-100 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed">
             You can still make a massive difference by sponsoring a medical supply kit or student scholarship.
           </p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-4">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/donate"
               className="rounded-lg bg-white px-12 py-3 text-xs font-bold text-blue-600 hover:bg-blue-50 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 shadow-md transition-all"

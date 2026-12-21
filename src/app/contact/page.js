@@ -14,7 +14,7 @@ export default function ContactPage() {
       <PageHeader
         subtitle="Contact Us"
         title="Get in Touch"
-        description="Have questions about our programs, scholarships, or how you can sponsor? Send us a message or call."
+        description="Have questions about our humanitarian programs, educational scholarships, medical outreaches, or how you can sponsor a community project? Send us a message or reach out directly."
         bgImage="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600&auto=format&fit=crop&q=80"
         alt="Office staff background"
       />

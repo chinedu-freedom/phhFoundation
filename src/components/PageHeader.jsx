@@ -9,7 +9,7 @@ export default function PageHeader({ subtitle, title, description, bgImage, alt 
           src={bgImage}
           alt={alt}
           fill
-          className="object-cover"
+          className="object-cover object-[center_25%]"
           priority
         />
         {/* Soft dark overlay that ensures text stands out with premium look */}
