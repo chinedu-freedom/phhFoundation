@@ -64,7 +64,7 @@ export default async function GalleryPage() {
       <PageHeader
         subtitle="Our Memories"
         title="Media Gallery"
-        description="A visual documentation of our programs in action, showing the real faces and lives touched by your generous contributions."
+        description="A visual documentation of our humanitarian programs and community outreaches in action, showcasing the real faces, stories, and lives touched by your generous contributions."
         bgImage="/group2.jpeg"
         alt="Outreach kids smiling background"
       />

@@ -59,7 +59,7 @@ export default function ResourcesPage() {
       <PageHeader
         subtitle="Transparency"
         title="Resources & Reports"
-        description="Access and read our safeguarding policies, application guidelines, and future financial reports."
+        description="Access and read our safeguarding policies, scholarship application guidelines, governance standards, and annual financial reports as part of our commitment to full transparency."
         bgImage="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1600&auto=format&fit=crop&q=80"
         alt="Library background"
       />

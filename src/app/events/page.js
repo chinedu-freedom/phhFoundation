@@ -34,7 +34,7 @@ export default async function EventsPage() {
       <PageHeader
         subtitle="Get Involved"
         title="Events & Campaigns"
-        description="Join hands with us in our next medical, educational, or food distribution outreach. Discover opportunities to participate."
+        description="Join hands with us in our next medical, educational, or food distribution outreach. Discover upcoming opportunities to participate, volunteer, and make a lasting impact."
         bgImage="https://images.unsplash.com/photo-1511578314322-379afb476865?w=1600&auto=format&fit=crop&q=80"
         alt="Community gathering background"
       />
