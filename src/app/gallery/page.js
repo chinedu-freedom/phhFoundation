@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { prisma } from "@/lib/db";
 import GalleryView from "@/components/GalleryView";
 import PageHeader from "@/components/PageHeader";
