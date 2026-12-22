@@ -1,0 +1,201 @@
+const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient();
+
+const BLOG_POSTS = [
+  {
+    title: "Hope on the Streets: HHF x NAPSS, UNN",
+    slug: "hope-on-the-streets-hhf-napss-unn",
+    category: "Community Outreach",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-five.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-08-04T10:00:00Z"),
+    content:
+      "Hope begins with one act of kindness.\n\nHephzibah Humanitarian Foundation (HHF) x National Association of Political Science Students (NAPSS), UNN\n\nJoin us as we take compassion beyond words and into action through Hope on the Streets.\n\nTogether, we will reach out to vulnerable individuals across Nsukka with meals, care, encouragement, and the message that every life matters.\n\nLet us become instruments of hope, restoring dignity and spreading love—one person, one street, and one heart at a time.\n\nTogether, we are feeding hope and restoring dignity.",
+  },
+  {
+    title: "Happy September: A Month of Fresh Starts & Hope",
+    slug: "happy-september-month-of-fresh-starts",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-six.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-09-01T09:00:00Z"),
+    content:
+      "SEPTEMBER\n\nA month to reflect. A month to restrategize. A month to keep pushing.\n\nThis month is a month of fresh starts and new opportunities, time to set new goals, build good habits, and look ahead with hope and confidence.\n\nMay this month bring you joy, success, and meaningful progress in all that you do.\n\nHappy September!!\n— Hephzibah Humanitarian Foundation",
+  },
+  {
+    title: 'Honoured by Academic Support for "Hope on the Streets"',
+    slug: "honoured-by-academic-support-hope-on-the-streets",
+    category: "Community Outreach",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-seven.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-09-17T10:00:00Z"),
+    content:
+      'Honoured by Academic Support for "Hope on the Streets" as True leadership extends beyond the lecture halls.\n\nWe are deeply grateful for the unwavering support shown by the Department of Political Science and Diplomacy at the University of Nigeria, Nsukka, during our recent "Hope on the Streets" outreach.\n\nA heartfelt thank you to the Head of Department, Prof. Peter O. Mbah, former HOD Prof. Jonah Onuoha, and Dr. Itoro Akpan for standing shoulder-to-shoulder with the students.\n\nTheir endorsement and presence reinforced our shared commitment to driving meaningful humanitarian impact within the community of Nsukka.\n\nTogether, we continue to extend hope where it is needed most!\n\nHope on the Streets || 21.08.2026',
+  },
+  {
+    title: "Happy October & Nigeria's 66th Independence Anniversary",
+    slug: "happy-october-nigerias-66th-independence-anniversary",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-ten.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-10-01T09:00:00Z"),
+    content:
+      "OCTOBER\n\nA new month, a new chapter, and a fresh opportunity to hope, grow, and make a difference.\n\nAs we celebrate Nigeria's 66th Independence Anniversary, may October bring renewed strength, peace, unity, and countless reasons to be grateful. May every closed door give way to greater possibilities, and may our nation continue to rise with courage, resilience, and purpose.\n\nFrom all of us at Hephzibah Humanitarian Foundation, we wish you a beautiful and fulfilling October.\n\nHappy New Month & Happy Independence Anniversary, Nigeria!",
+  },
+  {
+    title: "2026 International Day of the Girl Child: End Child Marriage and Invest in Girls' Rights",
+    slug: "international-day-of-the-girl-child-2026",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-eleven.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-10-16T09:00:00Z"),
+    content:
+      "IT IS D-DAY! THE DAY IS HERE!\n\nToday, Hephzibah Humanitarian Foundation celebrates the 2026 International Day of the Girl Child under the theme: End Child Marriage and Invest in Girls' Rights.\n\nJoin us as we empower girls, champion their rights, and inspire a brighter future for every girl child.\n\nLocation: Owerre Nkwoji Secondary School, Imo State\nDate: Friday, 16th October 2026\n\nEvery girl deserves protection, education, and a future filled with possibilities!",
+  },
+  {
+    title: "International Day of the Girl Child at Owerre Nkwoji Secondary School",
+    slug: "international-day-of-the-girl-child-owerre-nkwoji-recap",
+    category: "Community Outreach",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-twelve.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-10-18T10:00:00Z"),
+    content:
+      "Hephzibah Humanitarian Foundation successfully celebrated the 2026 International Day of the Girl Child at Owerre Nkwoji Secondary School, Imo State, under the theme: End Child Marriage and Invest in Girls' Rights.\n\nIt was a meaningful and inspiring engagement that empowered girls, promoted their rights, raised awareness against child marriage, and encouraged them to embrace a future filled with confidence, education, and endless possibilities.\n\nOur heartfelt appreciation goes to the school management, our distinguished guest speaker, Rev. Mrs. Ify Ugo-Okoye, and everyone who contributed to the success of this impactful programme.\n\nThrough this initiative, we reaffirm our commitment to protecting the girl child and creating a society where every girl is valued, supported, and empowered to thrive.\n\nTogether, we are not just changing stories; we are shaping futures!\n\nEach gift pack contains a sanitary pad, 80-leaves booklet, and a pen.\n\nAt Owerre-Nkwoji Secondary School, a time was had!",
+  },
+  {
+    title: "HHF Courtesy Visit to HRH Eze Boniface Unogu of Owerre Nkwoji",
+    slug: "hhf-courtesy-visit-to-hrh-eze-boniface-unogu-owerre-nkwoji",
+    category: "Community Outreach",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-fifteen.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-10-24T10:00:00Z"),
+    content:
+      "PHOTO SPEAKS II\n\nPictures tell a story, this time it is that of HHF's visit to Owerre Nkwoji.\n\nIn support of Culture and Leadership, the Executive Officer HHF, Amb. Chinazaekpere Favour Umelo, JP, along with her entourage, paid a courtesy visit to the traditional ruler of the community after the outreach programme, His Royal Highness Eze Boniface Unogu, Agunaemeudo 1 of Owerre Nkwoji.\n\nHRH was so happy to see us, and he accepted us. It was a time of fatherly advice and blessings.\n\nIt was indeed a moment not worth forgetting as discussions towards her contribution to the social development of the society was appraised. He praised and commended her for a job well done for the people. He admonished her to keep up the good work of touching lives.\n\nAt the end he prayed for everyone present and wished us all well.\n\nHEPHZIBAH HUMANITARIAN FOUNDATION\nCompassion . Empowerment . Hope",
+  },
+  {
+    title: "Hello, November! A Fresh Month & Beautiful New Beginnings",
+    slug: "hello-november-fresh-grace-new-beginnings",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-seventeen.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-11-01T09:00:00Z"),
+    content:
+      "Hello, November!\n\nA fresh month, a fresh grace, and beautiful new beginnings!\n\nMay this November bring you peace, open doors, answered prayers, and countless reasons to smile.\n\nAt Hephzibah Humanitarian Foundation, we step into this month with hearts full of gratitude and a renewed commitment to spreading love, touching lives, and giving hope to those who need it most.\n\nMay your days be blessed, your dreams flourish, and your joy overflow!\n\nHappy New Month from HHF!\nCompassion . Empowerment . Hope",
+  },
+  {
+    title: "Happy International Men's Day: The Future Is Everyone!",
+    slug: "happy-international-mens-day-2026",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-eighteen.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-11-19T09:00:00Z"),
+    content:
+      "HAPPY INTERNATIONAL MEN'S DAY!\n\nThe Future Is Everyone!\n\nToday, we celebrate the strength, sacrifices, contributions, and positive impact of men in our families and society.\n\nAt Hephzibah Humanitarian Foundation, we believe that supporting, empowering, and appreciating men is essential to building stronger families and a better future.\n\nTo every man making a difference, you are valued, appreciated, and celebrated!\n\nCompassion . Empowerment . Hope",
+  },
+  {
+    title: "Happy World Children's Day: My Day, My Rights!",
+    slug: "happy-world-childrens-day-2026",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-nineteen.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-11-20T09:00:00Z"),
+    content:
+      "HAPPY WORLD CHILDREN'S DAY!\n\nMy Day, My Rights!\n\nEvery child deserves a childhood filled with love, laughter, safety, education, and endless possibilities. Every little dream matters, every voice deserves to be heard, and every child deserves the chance to shine.\n\nAt Hephzibah Humanitarian Foundation, we believe that protecting children today means securing a brighter tomorrow.\n\nBecause every child matters, every right counts, and every childhood deserves to bloom.\n\nCompassion . Empowerment . Hope",
+  },
+  {
+    title: "Hello, December! A Fresh Breeze of Hope",
+    slug: "hello-december-fresh-breeze-of-hope",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-twenty.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-12-01T09:42:00Z"),
+    content:
+      "HELLO, DECEMBER!\n\nA beautiful new month, a fresh breeze of hope, and another chance to embrace life!\n\nMay this December bring beautiful surprises, answered prayers, abundant blessings, and the kind of happiness that warms the heart.\n\nMay your home know peace, your heart know joy, and your days be filled with reasons to smile.\n\nAs we wrap up the year, may we finish stronger, happier, and more grateful than ever.\n\nHappy New Month from HHF!\nCompassion . Empowerment . Hope",
+  },
+  {
+    title: "Happy International Volunteer Day: Every Contribution Matters!",
+    slug: "happy-international-volunteer-day-2026",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-twenty-one.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-12-05T11:18:00Z"),
+    content:
+      "HAPPY INTERNATIONAL VOLUNTEER DAY!\n\nSmall acts of kindness, big impacts, and hearts dedicated to service!\n\nToday, we celebrate the beautiful souls who give their time, energy, and compassion to make the world a better place.\n\nAt Hephzibah Humanitarian Foundation, we celebrate our amazing volunteers whose selflessness, dedication, and love for humanity continue to touch lives and inspire hope.\n\nTo every volunteer, remember: your contribution matters, your kindness counts, and your impact lives on.\n\nTheme: Every Contribution Matters!\nCompassion . Empowerment . Hope",
+  },
+  {
+    title: "Happy International Human Rights Day!",
+    slug: "happy-international-human-rights-day-2026",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/pic-twenty-two.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-12-10T09:57:00Z"),
+    content:
+      "HAPPY INTERNATIONAL HUMAN RIGHTS DAY!\n\nEvery human being deserves dignity, justice, equality, and the freedom to live fully.\n\nToday, we stand for every voice that deserves to be heard, every child entitled to a safe future, and every person whose rights must be protected.\n\nAt Hephzibah Humanitarian Foundation, we believe that humanity thrives when dignity is respected, equality is upheld, and no one is left behind.\n\nHuman rights are not privileges; they are the birthright of every human being.\n\nLet us keep speaking up, standing together, and building a world where everyone matters.\n\nCompassion . Empowerment . Hope",
+  },
+];
+
+const GALLERY_IMAGES = [
+  { url: "/pic-seven.jpg", album: "Outreaches" },
+  { url: "/pic-eight.jpg", album: "Outreaches" },
+  { url: "/pic-nine.jpg", album: "Outreaches" },
+  { url: "/pic-twelve.jpg", album: "Outreaches" },
+  { url: "/pic-thirteen.jpg", album: "Outreaches" },
+  { url: "/pic-fourteen.jpg", album: "Outreaches" },
+  { url: "/pic-fifteen.jpg", album: "Outreaches" },
+  { url: "/pic-sixteen.jpg", album: "Outreaches" },
+];
+
+async function main() {
+  for (const post of BLOG_POSTS) {
+    await prisma.blogPost.upsert({
+      where: { slug: post.slug },
+      update: post,
+      create: post,
+    });
+  }
+
+  for (const img of GALLERY_IMAGES) {
+    const existing = await prisma.galleryImage.findFirst({
+      where: { url: img.url },
+    });
+    if (!existing) {
+      await prisma.galleryImage.create({ data: img });
+    }
+  }
+
+  console.log(`Synced ${BLOG_POSTS.length} blog posts and ${GALLERY_IMAGES.length} gallery images.`);
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(() => prisma.$disconnect());
