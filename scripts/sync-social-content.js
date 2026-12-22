@@ -172,6 +172,29 @@ const GALLERY_IMAGES = [
   { url: "/pic-sixteen.jpg", album: "Outreaches" },
 ];
 
+const EVENTS = [
+  {
+    title: "Hope on the Streets: HHF x NAPSS, UNN",
+    description:
+      "Community outreach in collaboration with the National Association of Political Science Students (NAPSS), UNN, reaching vulnerable individuals across Nsukka with meals, care, and encouragement.",
+    date: new Date("2026-08-21T10:00:00Z"),
+    venue: "Nsukka, Enugu State",
+    image: "/pic-five.jpg",
+    status: "PAST",
+    registrationRequired: false,
+  },
+  {
+    title: "2026 International Day of the Girl Child Outreach",
+    description:
+      "School outreach and sensitization programme under the theme 'End Child Marriage and Invest in Girls' Rights', featuring guest speaker Rev. Mrs. Ify Ugo-Okoye and distribution of gift packs.",
+    date: new Date("2026-10-16T10:00:00Z"),
+    venue: "Owerre Nkwoji Secondary School, Nkwerre, Imo State",
+    image: "/pic-eleven.jpg",
+    status: "PAST",
+    registrationRequired: false,
+  },
+];
+
 async function main() {
   for (const post of BLOG_POSTS) {
     await prisma.blogPost.upsert({
@@ -190,7 +213,16 @@ async function main() {
     }
   }
 
-  console.log(`Synced ${BLOG_POSTS.length} blog posts and ${GALLERY_IMAGES.length} gallery images.`);
+  for (const ev of EVENTS) {
+    const existing = await prisma.event.findFirst({
+      where: { title: ev.title },
+    });
+    if (!existing) {
+      await prisma.event.create({ data: ev });
+    }
+  }
+
+  console.log(`Synced ${BLOG_POSTS.length} blog posts, ${GALLERY_IMAGES.length} gallery images, and ${EVENTS.length} events.`);
 }
 
 main()
