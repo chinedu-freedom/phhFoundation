@@ -13,7 +13,7 @@ export default function PageHeader({ subtitle, title, description, bgImage, alt 
           priority
         />
         {/* Soft dark overlay that ensures text stands out with premium look */}
-        <div className="absolute inset-0 bg-black/45 dark:bg-black/60 z-10" />
+        <div className="absolute inset-0 bg-black/25 dark:bg-black/40 z-10" />
       </div>
       
       {/* Premium Direct Text Overlay */}

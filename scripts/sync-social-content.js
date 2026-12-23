@@ -162,14 +162,18 @@ const BLOG_POSTS = [
 ];
 
 const GALLERY_IMAGES = [
+  { url: "/image-three.png", album: "Outreaches" },
   { url: "/pic-seven.jpg", album: "Outreaches" },
   { url: "/pic-eight.jpg", album: "Outreaches" },
   { url: "/pic-nine.jpg", album: "Outreaches" },
+  { url: "/image-five.png", album: "Outreaches" },
   { url: "/pic-twelve.jpg", album: "Outreaches" },
   { url: "/pic-thirteen.jpg", album: "Outreaches" },
   { url: "/pic-fourteen.jpg", album: "Outreaches" },
   { url: "/pic-fifteen.jpg", album: "Outreaches" },
   { url: "/pic-sixteen.jpg", album: "Outreaches" },
+  { url: "/image-one.png", album: "Outreaches" },
+  { url: "/image-four.png", album: "Outreaches" },
 ];
 
 const EVENTS = [

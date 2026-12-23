@@ -150,7 +150,7 @@ export default function BlogList({ posts = [] }) {
             {/* Details */}
             <div className="flex-1 p-6 flex flex-col justify-between">
               <div>
-                <h3 className="text-base font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h3>
                 <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400 line-clamp-3">
@@ -160,7 +160,7 @@ export default function BlogList({ posts = [] }) {
 
               <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 text-xxs font-semibold text-zinc-400">
-                  <span className="flex items-center gap-1.5 shrink-0">
+                  <span className="flex items-center gap-1.5">
                     <User className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" /> {post.authorName}
                   </span>
                   <span className="flex items-center gap-1.5 shrink-0">

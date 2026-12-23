@@ -83,7 +83,7 @@ export default function EventsList({ initialEvents = [] }) {
                 : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
             }`}
           >
-            Past & Cancelled ({pastEvents.length})
+            Past or Cancelled ({pastEvents.length})
             {activeTab === "past" && (
               <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-blue-400 rounded-full" />
             )}
@@ -138,10 +138,10 @@ export default function EventsList({ initialEvents = [] }) {
               {/* Event Details */}
               <div className="flex-1 p-6 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     {event.title}
                   </h3>
-                  <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400 line-clamp-3">
+                  <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                     {event.description}
                   </p>
 
@@ -171,9 +171,9 @@ export default function EventsList({ initialEvents = [] }) {
                     </div>
 
                     {/* Venue */}
-                    <div className="flex items-center gap-2 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
-                      <MapPin className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-                      <span className="truncate">{event.venue}</span>
+                    <div className="flex items-start gap-2 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+                      <MapPin className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400 mt-0.5" />
+                      <span>{event.venue}</span>
                     </div>
 
                     {/* Attendees count */}
