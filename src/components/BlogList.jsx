@@ -68,7 +68,7 @@ export default function BlogList({ posts = [] }) {
 
               <div className="mt-8 pt-6 border-t border-zinc-100 dark:border-zinc-850 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3 text-xxs font-semibold text-zinc-400">
-                  <span className="flex items-center gap-1.5 shrink-0">
+                  <span className="flex items-center gap-1.5">
                     <User className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" /> {featuredPost.authorName}
                   </span>
                   <span className="flex items-center gap-1.5 shrink-0">
