@@ -255,6 +255,7 @@ const TEAM_MEMBERS = [
   {
     name: "CHINEDU FREEDOM AFAMEFUNA",
     role: "Information Communication Manager",
+    bio: "Leads digital strategy, public communications, and media outreach at HH Foundation, amplifying our humanitarian impact and connecting communities with our mission.",
     image: "/spark.png",
     phone: "08158051119",
     email: "chinedufreedom10@gmail.com",
