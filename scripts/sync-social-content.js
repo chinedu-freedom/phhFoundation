@@ -1,6 +1,18 @@
+const fs = require("fs");
+const path = require("path");
 const { PrismaClient } = require("@prisma/client");
 
 const prisma = new PrismaClient();
+
+function toDataUri(publicPath) {
+  const rel = publicPath.startsWith("/") ? publicPath.slice(1) : publicPath;
+  const fullPath = path.join(__dirname, "..", "public", rel);
+  if (!fs.existsSync(fullPath)) return publicPath;
+  const ext = path.extname(fullPath).toLowerCase().slice(1);
+  const mime = ext === "jpg" ? "jpeg" : ext;
+  const base64 = fs.readFileSync(fullPath).toString("base64");
+  return `data:image/${mime};base64,${base64}`;
+}
 
 const BLOG_POSTS = [
   {
@@ -159,6 +171,30 @@ const BLOG_POSTS = [
     content:
       "HAPPY INTERNATIONAL HUMAN RIGHTS DAY!\n\nEvery human being deserves dignity, justice, equality, and the freedom to live fully.\n\nToday, we stand for every voice that deserves to be heard, every child entitled to a safe future, and every person whose rights must be protected.\n\nAt Hephzibah Humanitarian Foundation, we believe that humanity thrives when dignity is respected, equality is upheld, and no one is left behind.\n\nHuman rights are not privileges; they are the birthright of every human being.\n\nLet us keep speaking up, standing together, and building a world where everyone matters.\n\nCompassion . Empowerment . Hope",
   },
+  {
+    title: "Merry Christmas from Hephzibah Humanitarian Foundation!",
+    slug: "merry-christmas-from-hephzibah-humanitarian-foundation-2026",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/i-one.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-12-25T11:00:00Z"),
+    content:
+      "MERRY CHRISTMAS FROM HEPHZIBAH HUMANITARIAN FOUNDATION!\n\nChristmas is a beautiful reminder of God's greatest gift to humanity, Jesus Christ, and the unconditional love, peace and hope His birth represents.\n\nAs we celebrate this special season, Hephzibah Humanitarian Foundation (HHF) encourages everyone to embrace the true essence of Christmas by extending kindness, showing compassion and sharing love with those around us, particularly those who need it most.\n\nMay this season renew our hearts with gratitude, strengthen our commitment to humanity and inspire us to become instruments of hope in our communities.\n\nFrom our family to yours, we wish you a joyful Christmas and a blessed New Year!\n\nCompassion . Empowerment . Hope",
+  },
+  {
+    title: "Season of Love: Christmas Outreach at Mother Louisa Charity Home, Enugu",
+    slug: "season-of-love-christmas-outreach-mother-louisa-charity-home-enugu",
+    category: "Community Outreach",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/i-two.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-12-24T12:00:00Z"),
+    content:
+      "SEASON OF LOVE: SPREADING COMPASSION, SHARING HOPE.\n\nChristmas is a season of love, kindness, giving and the joy of touching lives. In the true spirit of the season, Hephzibah Humanitarian Foundation (HHF) took its Christmas Outreach Programme to Mother Louisa Charity Home, Enugu, a rehabilitation and therapeutic home providing care and support for children and adults.\n\nIt was a beautiful opportunity to share love, create moments of joy, extend kindness and remind the residents that they are valued, cherished and never forgotten.\n\nAt HHF, we believe that the true beauty of Christmas is not just in what we receive, but in the love we give, the smiles we create and the lives we touch.\n\nOur commitment remains to reach out to the vulnerable, uplift the less privileged and give hope where it is needed most.\n\nBecause love is best expressed through kindness, and compassion is best demonstrated through action.\n\nThis Christmas, we celebrate the joy of giving, the beauty of humanity and the power of love.\n\nHEPHZIBAH HUMANITARIAN FOUNDATION\nCompassion . Empowerment . Hope",
+  },
 ];
 
 const GALLERY_IMAGES = [
@@ -174,6 +210,12 @@ const GALLERY_IMAGES = [
   { url: "/pic-sixteen.jpg", album: "Outreaches" },
   { url: "/image-one.png", album: "Outreaches" },
   { url: "/image-four.png", album: "Outreaches" },
+  { url: "/i-two.jpg", album: "Outreaches" },
+  { url: "/i-three.jpg", album: "Outreaches" },
+  { url: "/i-four.jpg", album: "Outreaches" },
+  { url: "/i-five.png", album: "Outreaches" },
+  { url: "/i-six.png", album: "Outreaches" },
+  { url: "/i-seven.png", album: "Outreaches" },
 ];
 
 const EVENTS = [
@@ -197,36 +239,82 @@ const EVENTS = [
     status: "PAST",
     registrationRequired: false,
   },
+  {
+    title: "Season of Love: Christmas Outreach at Mother Louisa Charity Home",
+    description:
+      "Christmas Outreach Programme at Mother Louisa Charity Home, Enugu, sharing love, kindness, and support with children and adults at the rehabilitation and therapeutic home.",
+    date: new Date("2026-12-24T12:00:00Z"),
+    venue: "Mother Louisa Charity Home, Enugu",
+    image: "/i-two.jpg",
+    status: "PAST",
+    registrationRequired: false,
+  },
+];
+
+const TEAM_MEMBERS = [
+  {
+    name: "CHINEDU FREEDOM AFAMEFUNA",
+    role: "Information Communication Manager",
+    image: "/spark.png",
+    phone: "08158051119",
+    email: "chinedufreedom10@gmail.com",
+    facebook: "https://www.facebook.com/profile.php?id=61581282795396",
+    order: 5,
+  },
 ];
 
 async function main() {
   for (const post of BLOG_POSTS) {
+    const data = { ...post, image: toDataUri(post.image) };
     await prisma.blogPost.upsert({
       where: { slug: post.slug },
-      update: post,
-      create: post,
+      update: data,
+      create: data,
     });
   }
 
   for (const img of GALLERY_IMAGES) {
+    const dataUri = toDataUri(img.url);
     const existing = await prisma.galleryImage.findFirst({
-      where: { url: img.url },
+      where: { OR: [{ url: img.url }, { url: dataUri }] },
     });
-    if (!existing) {
-      await prisma.galleryImage.create({ data: img });
+    if (existing) {
+      await prisma.galleryImage.update({
+        where: { id: existing.id },
+        data: { url: dataUri, album: img.album },
+      });
+    } else {
+      await prisma.galleryImage.create({
+        data: { url: dataUri, album: img.album },
+      });
     }
   }
 
   for (const ev of EVENTS) {
+    const data = { ...ev, image: toDataUri(ev.image) };
     const existing = await prisma.event.findFirst({
       where: { title: ev.title },
     });
-    if (!existing) {
-      await prisma.event.create({ data: ev });
+    if (existing) {
+      await prisma.event.update({ where: { id: existing.id }, data });
+    } else {
+      await prisma.event.create({ data });
     }
   }
 
-  console.log(`Synced ${BLOG_POSTS.length} blog posts, ${GALLERY_IMAGES.length} gallery images, and ${EVENTS.length} events.`);
+  for (const member of TEAM_MEMBERS) {
+    const data = { ...member, image: toDataUri(member.image) };
+    const existing = await prisma.teamMember.findFirst({
+      where: { name: member.name },
+    });
+    if (existing) {
+      await prisma.teamMember.update({ where: { id: existing.id }, data });
+    } else {
+      await prisma.teamMember.create({ data });
+    }
+  }
+
+  console.log(`Synced ${BLOG_POSTS.length} blog posts, ${GALLERY_IMAGES.length} gallery images, ${EVENTS.length} events, and ${TEAM_MEMBERS.length} team members.`);
 }
 
 main()
