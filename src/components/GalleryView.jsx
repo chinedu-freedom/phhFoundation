@@ -3,10 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import Pagination from "@/components/Pagination";
 
 export default function GalleryView({ images = [] }) {
   const [selectedAlbum, setSelectedAlbum] = useState("All");
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 12;
 
   const albums = ["All", ...Array.from(new Set(images.map((img) => img.album || "General")))];
 
@@ -14,6 +17,8 @@ export default function GalleryView({ images = [] }) {
     const albumName = img.album || "General";
     return selectedAlbum === "All" || albumName === selectedAlbum;
   });
+
+  const paginatedImages = filteredImages.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   const openLightbox = (index) => {
     setLightboxIndex(index);
@@ -44,7 +49,10 @@ export default function GalleryView({ images = [] }) {
         {albums.map((alb) => (
           <button
             key={alb}
-            onClick={() => setSelectedAlbum(alb)}
+            onClick={() => {
+              setSelectedAlbum(alb);
+              setCurrentPage(1);
+            }}
             className={`shrink-0 whitespace-nowrap rounded-3xl px-4 py-2.5 text-xs font-bold transition-all cursor-pointer ${
               selectedAlbum === alb
                 ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
@@ -58,10 +66,10 @@ export default function GalleryView({ images = [] }) {
 
       {/* Photo Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {filteredImages.map((img, index) => (
+        {paginatedImages.map((img, index) => (
           <div
             key={img.id}
-            onClick={() => openLightbox(index)}
+            onClick={() => openLightbox((currentPage - 1) * pageSize + index)}
             className="group relative aspect-square rounded-3xl overflow-hidden border border-slate-100/70 dark:border-zinc-800/80 bg-zinc-100 dark:bg-zinc-950 shadow-[0_8px_30px_rgb(0,0,0,0.02)] cursor-pointer hover:shadow-[0_20px_40px_rgba(59,130,246,0.04)] hover:-translate-y-0.5 transition-all duration-300"
           >
             <Image
@@ -95,6 +103,16 @@ export default function GalleryView({ images = [] }) {
           </div>
         )}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalItems={filteredImages.length}
+        pageSize={pageSize}
+        onPageChange={(page) => {
+          setCurrentPage(page);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+      />
 
       {/* Lightbox Modal */}
       {activeImage && (

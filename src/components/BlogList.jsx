@@ -4,10 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Search, Calendar, User, Clock, ChevronRight } from "lucide-react";
+import Pagination from "@/components/Pagination";
 
 export default function BlogList({ posts = [] }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 9;
 
   // Categories list
   const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category)))];
@@ -25,6 +28,8 @@ export default function BlogList({ posts = [] }) {
   // Featured post is the most recent one (if any)
   const featuredPost = filteredPosts.length > 0 ? filteredPosts[0] : null;
   const standardPosts = filteredPosts.slice(1);
+  const listPosts = searchQuery !== "" || selectedCategory !== "All" ? filteredPosts : standardPosts;
+  const paginatedPosts = listPosts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
     <div className="space-y-12">
@@ -104,7 +109,10 @@ export default function BlogList({ posts = [] }) {
             type="text"
             placeholder="Search news & blog..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setCurrentPage(1);
+            }}
             className="w-full rounded-2xl border border-zinc-200 bg-white/80 py-3.5 pl-11 pr-10 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-zinc-850 dark:bg-zinc-900 dark:text-white dark:placeholder-zinc-500 dark:focus:bg-zinc-800"
           />
         </div>
@@ -114,7 +122,10 @@ export default function BlogList({ posts = [] }) {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => {
+                setSelectedCategory(cat);
+                setCurrentPage(1);
+              }}
               className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-3xl cursor-pointer px-4 py-2.5 text-xs font-bold transition-all ${
                 selectedCategory === cat
                   ? "bg-blue-600 text-white shadow-lg shadow-blue-500/15"
@@ -129,7 +140,7 @@ export default function BlogList({ posts = [] }) {
 
       {/* Blog Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {(searchQuery !== "" || selectedCategory !== "All" ? filteredPosts : standardPosts).map((post) => (
+        {paginatedPosts.map((post) => (
           <article
             key={post.id}
             className="flex flex-col bg-white dark:bg-zinc-900 border border-slate-100/70 dark:border-zinc-800/80 rounded-3xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.025)] hover:shadow-[0_20px_40px_rgba(59,130,246,0.04)] hover:-translate-y-0.5 transition-all duration-300 group"
@@ -189,6 +200,16 @@ export default function BlogList({ posts = [] }) {
           </div>
         )}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalItems={listPosts.length}
+        pageSize={pageSize}
+        onPageChange={(page) => {
+          setCurrentPage(page);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+      />
     </div>
   );
 }
