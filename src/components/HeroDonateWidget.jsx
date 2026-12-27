@@ -85,10 +85,10 @@ export default function HeroDonateWidget({ campaigns = [] }) {
                 <input
                   type="number"
                   required
-                  min="500"
+                  min="100"
                   value={customAmount}
                   onChange={(e) => setCustomAmount(e.target.value)}
-                  placeholder="Amount (Min ₦500)"
+                  placeholder="Amount (Min ₦100)"
                   className="block w-full h-11 rounded-lg border border-zinc-200 bg-zinc-50 pl-7 pr-3 text-xs text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
                 />
               </div>
