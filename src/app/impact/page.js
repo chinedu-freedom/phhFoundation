@@ -22,24 +22,24 @@ const STATS = [
 const DEFAULT_TESTIMONIALS = [
   {
     id: "t1",
-    name: "Chinyere Okeke",
+    name: "Chinedu Kindness",
     role: "Scholarship Beneficiary",
     quote: "Thanks to the HH Foundation scholarship, I am currently studying Computer Science at the university. My dream of becoming a software engineer is now a reality. My widowed mother didn't have to worry about tuition.",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80",
+    image: "/kind.png",
   },
   {
     id: "t2",
-    name: "Mark Harrison",
+    name: "Onah David Bright",
     role: "Global Partner Sponsor",
     quote: "Partnering with HH Foundation has been an absolute honor. Their transparency, regular updates, and direct community impact set them apart. We look forward to sponsoring more healthcare drives next year.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+    image: "/bright.jpeg",
   },
   {
     id: "t3",
-    name: "Alhaji Musa Ibrahim",
-    role: "Community Leader, Kano Outreach",
+    name: "Uwakwe Obinna Livinus",
+    role: "Head Of Operations, Enugu Outreach",
     quote: "The medical outreach was a lifesaver for our village. Over three hundred elders and children received free eye examinations, prescription glasses, and malaria treatments. We pray for their continued strength.",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80",
+    image: "/image-two.png",
   },
   {
     id: "t4",
@@ -50,17 +50,17 @@ const DEFAULT_TESTIMONIALS = [
   },
   {
     id: "t5",
-    name: "Dr. Amara Williams",
+    name: "Ugwuanyi Christian Chiedozie",
     role: "Volunteer Medical Officer",
     quote: "Serving on the frontline with HH Foundation in remote riverine areas has shown me the power of collective action. We treated conditions that would have gone ignored for years due to poverty.",
-    image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&auto=format&fit=crop&q=80",
+    image: "/chriss.png",
   },
   {
     id: "t6",
-    name: "Tunde Folawiyo",
+    name: "Ezema Chinagorom Loveline",
     role: "Disaster Relief Coordinator",
     quote: "When the floods hit our community, HH Foundation was the first on the ground with food packs, clean drinking water, and blankets. Their rapid response saved countless lives from hunger and disease.",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80",
+    image: "/mom.png",
   },
 ];
 

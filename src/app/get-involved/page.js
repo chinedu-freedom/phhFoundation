@@ -30,33 +30,33 @@ export default function GetInvolvedPage() {
   const VOLUNTEER_QUOTES = [
     {
       quote: "Volunteering during the rural medical drive was one of the most rewarding experiences of my life. Seeing children receive free medication and checkups restored my faith in humanity.",
-      name: "Chioma N.",
-      role: "Field Medical Volunteer",
-      image: "/chioma.png",
+      name: "Beloved Agorom",
+      role: "Community Outreach Volunteer",
+      image: "/mom2.png",
     },
     {
       quote: "Teaching digital literacy to teenagers in the community hub showed me how much talent is just waiting for an opportunity. Every weekend session feels meaningful.",
-      name: "Tunde A.",
+      name: "Eze Nkemdilim",
       role: "Education & Mentorship Volunteer",
-      image: "/chioma.png",
+      image: "/nkem.png",
     },
     {
       quote: "Coordinating food and relief supply distribution taught me the power of teamwork. The smiles on families' faces make every hour of effort worth it.",
-      name: "Amina K.",
-      role: "Logistics & Relief Coordinator",
-      image: "/chioma.png",
+      name: "Omeke Chimwendum",
+      role: "Welfare & Relief Coordinator",
+      image: "/ego.png",
     },
     {
-      quote: "As a nurse, joining the maternal health outreach let me use my skills where they are needed most. The foundation's organization on the ground is incredible.",
-      name: "Grace O.",
-      role: "Community Health Nurse",
-      image: "/chioma.png",
+      quote: "Supporting our medical outreaches on the ground let me use my skills where they are needed most. The foundation's organization and compassion are incredible.",
+      name: "Edunam Sunny",
+      role: "Field Operations Volunteer",
+      image: "/disney.png",
     },
     {
       quote: "Documenting our outreach stories and helping with fundraising campaigns connected me with kind-hearted people across the country. Proud to be part of this mission.",
-      name: "David E.",
-      role: "Media & Outreach Volunteer",
-      image: "/chioma.png",
+      name: "Uba Emmanuel",
+      role: "Media & Communications Volunteer",
+      image: "/spark.png",
     },
   ];
 

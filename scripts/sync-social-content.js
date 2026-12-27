@@ -195,6 +195,30 @@ const BLOG_POSTS = [
     content:
       "SEASON OF LOVE: SPREADING COMPASSION, SHARING HOPE.\n\nChristmas is a season of love, kindness, giving and the joy of touching lives. In the true spirit of the season, Hephzibah Humanitarian Foundation (HHF) took its Christmas Outreach Programme to Mother Louisa Charity Home, Enugu, a rehabilitation and therapeutic home providing care and support for children and adults.\n\nIt was a beautiful opportunity to share love, create moments of joy, extend kindness and remind the residents that they are valued, cherished and never forgotten.\n\nAt HHF, we believe that the true beauty of Christmas is not just in what we receive, but in the love we give, the smiles we create and the lives we touch.\n\nOur commitment remains to reach out to the vulnerable, uplift the less privileged and give hope where it is needed most.\n\nBecause love is best expressed through kindness, and compassion is best demonstrated through action.\n\nThis Christmas, we celebrate the joy of giving, the beauty of humanity and the power of love.\n\nHEPHZIBAH HUMANITARIAN FOUNDATION\nCompassion . Empowerment . Hope",
   },
+  {
+    title: "Happy Boxing Day: Beyond Christmas, The Spirit of Love Continues!",
+    slug: "happy-boxing-day-2026",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/boxing.jpg",
+    status: "PUBLISHED",
+    createdAt: new Date("2026-12-26T10:01:00Z"),
+    content:
+      "BEYOND CHRISTMAS, THE SPIRIT OF LOVE CONTINUES!\n\nThe beauty of Boxing Day lies in the opportunity to share, give and extend the love that Christmas represents.\n\nAs we unwrap gifts and enjoy the blessings of the season, let us also remember the importance of reaching out to the vulnerable, supporting the less privileged and putting smiles on the faces of those around us.\n\nFor Hephzibah Humanitarian Foundation, humanitarian service is more than an activity; it is a commitment to making humanity better, one act of kindness at a time.\n\nMay our homes experience peace, our hearts overflow with gratitude and our hands never grow tired of giving.\n\nRemember: A gift can bring a smile, but an act of love can leave a lasting impact.\n\nHappy Boxing Day!\nHHF — Compassion . Empowerment . Hope",
+  },
+  {
+    title: "Happy New Year 2027: A New Chapter of Hope & Impact!",
+    slug: "happy-new-year-2027",
+    category: "Observances",
+    authorName: "Hephzibah Humanitarian Foundation",
+    authorEmail: "info@hephzibahhumanitarianf.org",
+    image: "/new.png",
+    status: "PUBLISHED",
+    createdAt: new Date("2027-01-01T09:00:00Z"),
+    content:
+      "HAPPY NEW YEAR 2027!\n\nAs we step into a brand new year, our hearts are filled with gratitude for every life touched, every community uplifted, and every partner and volunteer who stood with us throughout the past year.\n\nA new year brings fresh opportunities to extend compassion, champion education, deliver healthcare, and bring lasting hope to those who need it most.\n\nAt Hephzibah Humanitarian Foundation, we remain steadfast in our mission to build a kinder, stronger, and more empowered society—one act of service at a time.\n\nMay 2027 bring you and your loved ones peace, good health, joy, and abundant blessings.\n\nHappy New Year from all of us at HHF!\nCompassion . Empowerment . Hope",
+  },
 ];
 
 const GALLERY_IMAGES = [
@@ -314,6 +338,47 @@ async function main() {
       await prisma.teamMember.create({ data });
     }
   }
+
+  await prisma.testimonial.updateMany({
+    where: { name: { in: ["Alhaji Musa Ibrahim", "Uwakwe Obinna Livinus"] } },
+    data: {
+      name: "Uwakwe Obinna Livinus",
+      role: "Head Of Operations, Enugu Outreach",
+      image: toDataUri("/image-two.png"),
+    },
+  });
+
+  await prisma.testimonial.updateMany({
+    where: { name: { in: ["Mark Harrison", "Onah David Bright"] } },
+    data: {
+      name: "Onah David Bright",
+      image: toDataUri("/bright.jpeg"),
+    },
+  });
+
+  await prisma.testimonial.updateMany({
+    where: { name: { in: ["Tunde Folawiyo", "Ezema Chinagorom Loveline"] } },
+    data: {
+      name: "Ezema Chinagorom Loveline",
+      image: toDataUri("/mom.png"),
+    },
+  });
+
+  await prisma.testimonial.updateMany({
+    where: { name: { in: ["Chinyere Okeke", "Chinedu Kindness"] } },
+    data: {
+      name: "Chinedu Kindness",
+      image: toDataUri("/kind.png"),
+    },
+  });
+
+  await prisma.testimonial.updateMany({
+    where: { name: { in: ["Dr. Amara Williams", "Ugwuanyi Christian Chiedozie"] } },
+    data: {
+      name: "Ugwuanyi Christian Chiedozie",
+      image: toDataUri("/chriss.png"),
+    },
+  });
 
   console.log(`Synced ${BLOG_POSTS.length} blog posts, ${GALLERY_IMAGES.length} gallery images, ${EVENTS.length} events, and ${TEAM_MEMBERS.length} team members.`);
 }

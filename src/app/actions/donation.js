@@ -107,6 +107,10 @@ export async function confirmDonationAction(reference) {
       return { success: true, message: "Donation already processed.", donation };
     }
 
+    if (process.env.NODE_ENV === "production" && !process.env.PAYSTACK_SECRET_KEY) {
+      return { error: "Payment gateway is not configured." };
+    }
+
     // If PAYSTACK_SECRET_KEY is present and it is a Paystack donation, verify it via API
     if (process.env.PAYSTACK_SECRET_KEY && donation.paymentMethod === "PAYSTACK") {
       try {
