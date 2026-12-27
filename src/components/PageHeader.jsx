@@ -23,7 +23,7 @@ export default function PageHeader({ subtitle, title, description, bgImage, alt 
           {title}
         </h1>
         {description && (
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-white max-w-2xl drop-shadow-md font-medium">
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-white max-w-2xl drop-shadow-md font-medium line-clamp-3">
             {description}
           </p>
         )}

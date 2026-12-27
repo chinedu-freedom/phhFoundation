@@ -49,7 +49,7 @@ export default function NavLinks() {
           <Link
             key={item.href}
             href={item.href}
-            className={`text-sm font-medium transition-colors whitespace-nowrap ${
+            className={`text-sm font-medium transition-colors whitespace-nowrap focus:outline-none ${
               isActive
                 ? "text-blue-600 dark:text-blue-400 font-semibold"
                 : "text-zinc-600 hover:text-blue-600 dark:text-zinc-300 dark:hover:text-blue-400"
