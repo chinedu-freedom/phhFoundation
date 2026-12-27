@@ -141,7 +141,7 @@ export default async function Home() {
       </section>
 
       {/* 3. Introduction Section (Mission & Vision) */}
-      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-8 sm:py-32">
+      <section className="w-full mx-auto max-w-7xl px-6 py-24 sm:px-8 sm:py-32">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <span className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Who We Are</span>
@@ -235,7 +235,7 @@ export default async function Home() {
       </section>
 
       {/* 5. Active Campaigns with Donation Progress */}
-      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-8 sm:py-32">
+      <section className="w-full mx-auto max-w-7xl px-6 py-24 sm:px-8 sm:py-32">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
           <div>
             <span className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Donate & Support</span>
