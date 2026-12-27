@@ -287,10 +287,10 @@ export default function DonateForm({
                 <input
                   type="number"
                   required
-                  min="100"
+                  min="500"
                   value={customAmount}
                   onChange={(e) => setCustomAmount(e.target.value)}
-                  placeholder="Enter amount (Min ₦100)"
+                  placeholder="Enter amount (Min ₦500)"
                   className="block w-full rounded-xl border border-zinc-200 bg-zinc-50 py-3.5 pl-8 pr-4 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:focus:bg-zinc-900"
                 />
               </div>
