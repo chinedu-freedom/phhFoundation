@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { createDonationAction, confirmDonationAction } from "@/app/actions/donation";
-import { Heart, Landmark, CreditCard, DollarSign, Wallet, ShieldCheck, CheckCircle } from "lucide-react";
+import { Heart, Landmark, CreditCard, DollarSign, Wallet, ShieldCheck, CheckCircle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import CustomSelect from "@/components/CustomSelect";
 
@@ -119,7 +119,7 @@ export default function DonateForm({
         setError(res.error);
         toast.error(res.error);
       } else if (res.checkoutUrl) {
-        toast.success("Redirecting to Paystack payment gateway...");
+        toast.success("Redirecting to the payment gateway");
         window.location.href = res.checkoutUrl;
       } else {
         setSimulationRef(res.reference);
@@ -347,7 +347,14 @@ export default function DonateForm({
           disabled={loading}
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 text-base font-bold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-700 transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
         >
-          {loading ? "Processing..." : `Donate ₦${getFinalAmount().toLocaleString()}`}
+          {loading ? (
+            <>
+              Processing
+              <Loader2 className="h-4 w-4 animate-spin" />
+            </>
+          ) : (
+            `Donate ₦${getFinalAmount().toLocaleString()}`
+          )}
         </button>
 
         <div className="flex items-center justify-center gap-2 text-xs font-semibold text-zinc-400 pt-2 border-t border-zinc-100 dark:border-zinc-800">
