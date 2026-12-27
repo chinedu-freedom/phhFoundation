@@ -191,7 +191,7 @@ export async function confirmDonationAction(reference) {
     return { success: true, donation: updatedDonation };
   } catch (error) {
     console.error("Confirm donation error:", error);
-    return { error: "Error finalizing donation status." };
+    return { error: error?.message || "Error finalizing donation status." };
   }
 }
 
