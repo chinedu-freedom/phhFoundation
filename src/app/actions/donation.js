@@ -164,21 +164,29 @@ export async function confirmDonationAction(reference) {
         reference: donation.reference,
       });
 
-      await sendEmail({
-        to: emailToUse,
-        subject: `Thank you for your donation! - Reference ${donation.reference}`,
-        html: emailHtml,
-      });
+      try {
+        await sendEmail({
+          to: emailToUse,
+          subject: `Thank you for your donation! - Reference ${donation.reference}`,
+          html: emailHtml,
+        });
+      } catch (emailErr) {
+        console.error("Failed to send donation thank-you email:", emailErr);
+      }
     }
 
     // 4. Log audit log
-    await prisma.auditLog.create({
-      data: {
-        action: "DONATION_RECEIVED",
-        details: `Donation of ₦${donation.amount} received from ${donation.isAnonymous ? "Anonymous" : donation.donorName} for ${donation.campaign?.title || "General Fund"}. Ref: ${donation.reference}`,
-        userEmail: donation.donorEmail || "anonymous@hephzibahhumanitarianf.org",
-      },
-    });
+    try {
+      await prisma.auditLog.create({
+        data: {
+          action: "DONATION_RECEIVED",
+          details: `Donation of ₦${donation.amount} received from ${donation.isAnonymous ? "Anonymous" : donation.donorName} for ${donation.campaign?.title || "General Fund"}. Ref: ${donation.reference}`,
+          userEmail: donation.donorEmail || "anonymous@hephzibahhumanitarianf.org",
+        },
+      });
+    } catch (auditErr) {
+      console.error("Failed to log donation audit:", auditErr);
+    }
 
     return { success: true, donation: updatedDonation };
   } catch (error) {
