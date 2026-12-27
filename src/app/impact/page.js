@@ -226,16 +226,16 @@ export default async function ImpactPage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
-              href="/get-involved"
-              className="rounded-xl border border-zinc-200 bg-white px-7 py-3.5 text-sm font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-all"
-            >
-              Become a Volunteer
-            </Link>
-            <Link
               href="/donate"
-              className="rounded-xl bg-blue-600 px-14 py-3.5 text-sm font-bold text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all active:scale-[0.98]"
+              className="w-full sm:w-52 text-center rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all active:scale-[0.98]"
             >
               Donate Now
+            </Link>
+            <Link
+              href="/get-involved"
+              className="w-full sm:w-52 text-center rounded-xl border border-zinc-200 bg-white px-6 py-3.5 text-sm font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-all"
+            >
+              Become a Volunteer
             </Link>
           </div>
         </div>
