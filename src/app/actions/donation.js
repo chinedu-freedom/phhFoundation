@@ -88,7 +88,8 @@ export async function createDonationAction(prevState, formData) {
   }
 }
 
-export async function confirmDonationAction(reference) {
+export async function confirmDonationAction(rawReference) {
+  const reference = Array.isArray(rawReference) ? rawReference[0] : rawReference;
   if (!reference) {
     return { error: "Transaction reference is required." };
   }
