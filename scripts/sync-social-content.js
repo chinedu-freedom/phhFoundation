@@ -380,7 +380,34 @@ async function main() {
     },
   });
 
-  console.log(`Synced ${BLOG_POSTS.length} blog posts, ${GALLERY_IMAGES.length} gallery images, ${EVENTS.length} events, and ${TEAM_MEMBERS.length} team members.`);
+  // Convert any remaining relative /path images in the DB to base64 data URIs
+  const remainingGallery = await prisma.galleryImage.findMany({
+    where: { url: { startsWith: "/" } },
+  });
+  for (const img of remainingGallery) {
+    const dataUri = toDataUri(img.url);
+    if (dataUri.startsWith("data:")) {
+      await prisma.galleryImage.update({
+        where: { id: img.id },
+        data: { url: dataUri },
+      });
+    }
+  }
+
+  const remainingBlogs = await prisma.blogPost.findMany({
+    where: { image: { startsWith: "/" } },
+  });
+  for (const post of remainingBlogs) {
+    const dataUri = toDataUri(post.image);
+    if (dataUri.startsWith("data:")) {
+      await prisma.blogPost.update({
+        where: { id: post.id },
+        data: { image: dataUri },
+      });
+    }
+  }
+
+  console.log(`Synced ${BLOG_POSTS.length} blog posts, ${GALLERY_IMAGES.length} gallery images, ${EVENTS.length} events, and ${TEAM_MEMBERS.length} team members. Converted ${remainingGallery.length} remaining gallery images and ${remainingBlogs.length} remaining blog images.`);
 }
 
 main()
