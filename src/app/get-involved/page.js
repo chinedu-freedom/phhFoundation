@@ -282,7 +282,7 @@ export default function GetInvolvedPage() {
       <PageHeader
         subtitle="Join Our Movement"
         title="Volunteer With Purpose"
-        description="Turn your empathy into tangible action. Join hundreds of passionate changemakers delivering health, education, and hope to underserved communities."
+        description="Turn your empathy into tangible action today. Join hundreds of passionate changemakers delivering healthcare, education, and lasting hope to underserved communities."
         bgImage="/image-one.png"
         alt="HH Foundation volunteers in the field"
       />

@@ -37,7 +37,7 @@ export default async function BlogPage() {
       <PageHeader
         subtitle="Updates"
         title="News & Press Releases"
-        description="Read about our latest field outings, transparency reports, beneficiary testimonials, and structural program updates as we work to uplift underserved communities."
+        description="Read about our latest field outings, transparency reports, beneficiary testimonials, and structural program updates as we work to uplift underserved communities nationwide."
         bgImage="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&auto=format&fit=crop&q=80"
         alt="News bulletin board background"
       />

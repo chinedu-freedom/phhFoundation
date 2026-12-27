@@ -85,7 +85,7 @@ export default async function PartnerPage() {
       <PageHeader
         subtitle="Institutional & Corporate Partnerships"
         title="Partnerships Power Change"
-        description="We work with brands, corporates, and governments to build scalable, community-led programs that deliver measurable educational and medical impact."
+        description="We work with brands, corporates, and governments to build scalable, community-led programs that deliver measurable educational, medical, and empowerment impact."
         bgImage="/hi-two.jpg"
         alt="Institutional partners and community gathering"
       />

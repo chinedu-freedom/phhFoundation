@@ -86,7 +86,7 @@ export default async function ImpactPage() {
       <PageHeader
         subtitle="Our Impact"
         title="Delivering Measurable Change"
-        description="We believe in complete transparency and accountability. Explore our verified performance stats, financial allocations, and real beneficiary stories."
+        description="We believe in complete transparency and accountability across every initiative. Explore our verified performance stats, financial allocations, and real beneficiary stories."
         bgImage="/pic-one.jpeg"
         alt="Children playing background"
       />

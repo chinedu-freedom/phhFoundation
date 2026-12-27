@@ -118,7 +118,7 @@ export default async function AboutPage() {
       <PageHeader
         subtitle="Who We Are"
         title="Transforming Lives, Building Hope"
-        description="Dedicated to empowering marginalized communities through access to education, qualitative healthcare services, emergency relief, and skill acquisition."
+        description="Dedicated to empowering marginalized communities through access to education, qualitative healthcare services, emergency relief, and vocational skill acquisition for lasting self-reliance."
         bgImage="/group.jpeg"
         alt="Classroom education background"
       />

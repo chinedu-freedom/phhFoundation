@@ -33,7 +33,7 @@ export default async function ProjectsPage() {
       <PageHeader
         subtitle="Our Campaigns"
         title="Active Projects & Campaigns"
-        description="Real projects delivering immediate, measurable change. Support an active campaign or review our completed work."
+        description="Real projects delivering immediate, measurable change across vulnerable communities. Support an active campaign or review our completed humanitarian initiatives and impact."
         bgImage="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&auto=format&fit=crop&q=80"
         alt="Children smiling background"
       />
