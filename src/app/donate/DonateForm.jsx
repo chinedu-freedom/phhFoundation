@@ -119,7 +119,7 @@ export default function DonateForm({
         setError(res.error);
         toast.error(res.error);
       } else if (res.checkoutUrl) {
-        toast.success("Redirecting to the payment gateway");
+        toast.success("Redirecting to the donation page");
         window.location.href = res.checkoutUrl;
       } else {
         setSimulationRef(res.reference);
@@ -212,7 +212,7 @@ export default function DonateForm({
             setDonorEmail("");
             setIsAnonymous(false);
           }}
-          className="mt-8 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+          className="mt-8 rounded-xl bg-blue-600 px-6 py-3 text-sm cursor-pointer font-semibold text-white hover:bg-blue-700 transition-colors"
         >
           Make Another Donation
         </button>

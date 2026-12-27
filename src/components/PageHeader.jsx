@@ -13,7 +13,7 @@ export default function PageHeader({ subtitle, title, description, bgImage, alt 
           priority
         />
         {/* Soft dark overlay that ensures text stands out with premium look */}
-        <div className="absolute inset-0 bg-black/15 dark:bg-black/30 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-black/10 z-10" />
       </div>
       
       {/* Premium Direct Text Overlay */}
@@ -23,7 +23,7 @@ export default function PageHeader({ subtitle, title, description, bgImage, alt 
           {title}
         </h1>
         {description && (
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-zinc-200 max-w-2xl drop-shadow-sm font-medium">
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-white max-w-2xl drop-shadow-md font-medium">
             {description}
           </p>
         )}
