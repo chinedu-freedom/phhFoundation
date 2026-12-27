@@ -344,7 +344,7 @@ async function main() {
     data: {
       name: "Uwakwe Obinna Livinus",
       role: "Head Of Operations, Enugu Outreach",
-      image: toDataUri("/image-two.png"),
+      image: toDataUri("/obinna.png"),
     },
   });
 
